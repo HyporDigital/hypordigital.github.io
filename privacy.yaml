@@ -1,34 +1,39 @@
 # The privacy policy. Google's OAuth consent screen links to this page's URL
-# (https://hypordigital.com/privacy.html), so keep the file name.
+# (https://hypordigital.com/privacy.html), and so do the app settings for HyporDigital Social at Meta, Pinterest
+# and TikTok, so keep the file name. Meta's data deletion instructions URL is
+# https://hypordigital.com/privacy.html#data-deletion: keep the <span id="data-deletion"> in that section's title.
+# The YouTube paragraph and the YouTube line under "Removing our access" carry wording and links YouTube's developer
+# policies require (III.A.2): keep the YouTube API Services sentence and the three Google and YouTube links.
 # Edit any text, then run:  python build_site.py
 # When the practices change, change `updated:` too.
 
 file: privacy.html
 title: Privacy Policy | HyporDigital
 description: >-
-  How HyporDigital collects, uses, shares and protects personal information on
-  hypordigital.com, in client work and in HyporDigital Keyword Research.
+  How HyporDigital collects, uses, shares and protects personal information on hypordigital.com, in client work
+  and in our apps, HyporDigital Keyword Research and HyporDigital Social.
 heading: Privacy policy
-updated: November 9, 2026
+updated: November 18, 2026
 lede: >-
-  This policy explains what personal information HyporDigital collects, how we use
-  and protect it, and the choices you have. It applies to hypordigital.com, to our
-  marketing services and to our HyporDigital Keyword Research app.
+  This policy explains what personal information HyporDigital collects, how we use and protect it, and the choices
+  you have. It applies to hypordigital.com, to our marketing services and to our apps, HyporDigital Keyword
+  Research and HyporDigital Social.
 
 sections:
 
 - title: Who we are
   body:
   - >-
-    HyporDigital ("HyporDigital," "we," "us" or "our") is a digital marketing agency
-    based in Lake Bluff, Illinois, providing advertising, website and consulting
-    services to businesses in the United States.
+    HyporDigital LLC ("HyporDigital," "we," "us" or "our"), an Illinois limited liability company, is a digital
+    marketing agency based in Lake Bluff, Illinois, providing advertising, website and consulting services to
+    businesses in the United States.
 
 - title: Information we collect
   body:
   - "<strong>Information you give us.</strong> When you email us, request a proposal or become a client, we collect what you choose to share, such as your name, email address, phone number, company, job title and the details of your project. Clients also give us billing and contact details."
   - "<strong>Information collected automatically.</strong> Our website uses the Google tag from Google Ads, which sets cookies and collects details such as the pages you view, the ad or link that brought you to the site, your IP address, and your browser and device. See <a href=\"#cookies\">Cookies and advertising</a> below. Like any website, the services that host it and deliver its fonts may also record technical details such as your IP address, browser type, the page requested and the time of the request, to deliver the site and keep it secure."
   - "<strong>Information from other sources.</strong> We may receive business contact details from referrals or from public sources such as company websites and professional networks."
+  - "<strong>Information from accounts a business connects.</strong> With a business's permission, our apps receive data from the accounts it connects to them, such as its Google Ads, Facebook, Instagram, Pinterest, TikTok or YouTube accounts. See <a href=\"#google\">Google user data</a> and <a href=\"#social\">HyporDigital Social</a> below."
 
 - title: How we use information
   body:
@@ -62,7 +67,7 @@ sections:
 - title: How we share information
   body:
   - "We share personal information only in these cases:"
-  - - "<strong>Service providers</strong> that help us run the business, such as website hosting, email, cloud storage and accounting. They may use it only to provide their services to us."
+  - - "<strong>Service providers</strong> that help us run the business, such as website hosting, email, cloud storage, password management and accounting. They may use it only to provide their services to us."
     - "<strong>Advertising partners</strong>, namely Google, through the Google tag on our website, as described under <a href=\"#cookies\">Cookies and advertising</a>."
     - "<strong>Legal reasons</strong>, when required by law or legal process, or to protect the rights, property or safety of HyporDigital, our clients or others."
     - "<strong>Business transfers</strong>, if HyporDigital is involved in a merger, acquisition or sale of assets. We'd tell you before your information became subject to a different policy."
@@ -78,7 +83,7 @@ sections:
     customers' data is collected and used. Questions about that data should go to the
     client first.
 
-- title: Google user data
+- title: <span id="google"></span>Google user data
   body:
   - >-
     HyporDigital Keyword Research is our internal app for keyword research, reporting and managing advertising
@@ -96,6 +101,94 @@ sections:
   - >-
     A business can remove our access at any time from the settings of the Google service it shared, or at
     <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
+  - >-
+    Our HyporDigital Social app also uses Google's YouTube API Services. How it handles YouTube data is described
+    under <a href="#social">HyporDigital Social</a> below.
+
+- title: <span id="social"></span>HyporDigital Social and connected social accounts
+  body:
+  - >-
+    HyporDigital Social is our internal app for publishing to and reporting on the social media accounts of the
+    brands we manage: Facebook Pages and Instagram accounts (both from Meta), Pinterest, TikTok and YouTube. Only
+    our team uses it, plus the marketing staff of one partner company who work on brands we manage. Each brand
+    authorizes its own accounts, and the app works only with accounts a brand has connected.
+  - >-
+    <strong>What it accesses.</strong> The app reads the IDs and usernames of the accounts a brand connects,
+    including ad account IDs where the brand shares them; the brand's own posts on those accounts, with their
+    captions, links and dates; and the performance figures the platform reports for those posts and accounts,
+    such as views, reach, likes, comments, shares, saves and follower counts. It doesn't read private messages.
+  - >-
+    <strong>How we use it.</strong> We use it to confirm each account is the brand's before anything is posted,
+    to publish approved posts to the brand's own accounts when a person using the app gives the command, to
+    record that each post went live, and to report results to the brand. The app never posts on a timer, and it
+    doesn't reply to comments or messages. We use each brand's data only for that brand's own work.
+  - >-
+    <strong>Where it's kept.</strong> The sign-in keys (tokens) the platforms give us are kept in an encrypted
+    password vault and copied only to the computers of the people who use the app. Account details, post records
+    and results are saved as files in the brand's folder in our cloud storage.
+  - >-
+    <strong>How long we keep it.</strong> We keep it as long as we need it to provide our services to the brand,
+    and delete it when the brand asks us to (see <a href="#data-deletion">Deleting your data</a>) or removes our
+    access.
+  - >-
+    <strong>Who it's shared with.</strong> It's shared with the brand it belongs to and with the people who work
+    on that brand: our team and, for the brands they work on, the partner company's marketing staff. Otherwise it
+    goes only to the service providers that store it for us, or where the law requires, as described under How we
+    share information. We don't sell it.
+  - >-
+    <strong>YouTube.</strong> HyporDigital Social uses YouTube API Services. With the channel owner's permission,
+    it uploads approved videos to the brand's channel, sets or changes their visibility (public, unlisted or
+    private) as approved, and reads the channel's ID and its videos' performance figures, such as views, likes
+    and comments. It never deletes videos.
+  - >-
+    Using YouTube through the app is also subject to the
+    <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>, and Google's handling of your
+    information is described in the <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>.
+    You can revoke the app's access to your YouTube data at any time on Google's security settings page at
+    <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.
+    The Limited Use statement under <a href="#google">Google user data</a> applies to YouTube data too.
+  - >-
+    The app doesn't place cookies or similar technology on your devices, and it doesn't let third parties serve
+    content or ads through it.
+
+- title: <span id="remove-access"></span>Removing our access
+  body:
+  - "A brand can remove our access to its accounts at any time, on the platform itself:"
+  - - >-
+      <strong>Facebook and Instagram.</strong> In Meta Business Suite, open Settings for your business portfolio
+      and click Partners. Pick HyporDigital, click Options, then Remove from business portfolio, and confirm with
+      Remove partner. You need full control of the portfolio to do this. Meta's own steps are in
+      <a href="https://www.facebook.com/business/help/2222659621282858">its help center</a>.
+    - >-
+      <strong>Pinterest.</strong> In Pinterest Business Manager, open the Partners tab, find HyporDigital and
+      click the minus sign beside it. Pinterest's own steps are in
+      <a href="https://help.pinterest.com/en/business/article/business-manager-access-roles-and-permissions">its help center</a>.
+    - >-
+      <strong>TikTok.</strong> In the TikTok app, tap Profile, then the menu button, Settings and privacy,
+      Security &amp; permissions, and Apps and services permissions. Tap HyporDigital Social, then Remove access.
+    - >-
+      <strong>YouTube.</strong> Go to Google's security settings page at
+      <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>,
+      signed in as the channel's owner, and remove the HyporDigital app's access.
+  - >-
+    You can also email <a href="mailto:service@hypordigital.com">service@hypordigital.com</a> to have us remove
+    our access. We'll revoke the sign-in keys we hold for your accounts and stop using any access you've shared
+    with us.
+
+- title: <span id="data-deletion"></span>Deleting your data
+  body:
+  - >-
+    If your brand's accounts are connected to HyporDigital Social, you can ask us at any time to delete the data
+    we hold from them. Email <a href="mailto:service@hypordigital.com">service@hypordigital.com</a> with your
+    brand's name and the accounts you mean (Facebook, Instagram, Pinterest, TikTok or YouTube). We may need to
+    confirm that the request comes from someone who speaks for the brand.
+  - >-
+    We'll delete the sign-in keys we hold for those accounts, the account IDs and usernames we recorded, our
+    records of the brand's posts, and the performance figures we collected. We do this as soon as we can and
+    within 7 calendar days of your request, then email you to confirm it's done.
+  - >-
+    Posts already published stay on your accounts, since they're yours; you can remove them on the platform. We
+    also delete this data if you remove our access on the platform.
 
 - title: How long we keep information
   body:
@@ -150,6 +243,6 @@ sections:
 - title: Contact us
   body:
   - >-
-    Questions about this policy or your information can go to
+    Questions or complaints about this policy or your information can go to
     <a href="mailto:service@hypordigital.com">service@hypordigital.com</a>, or by mail
-    to HyporDigital, Lake Bluff, Illinois 60044.
+    to HyporDigital LLC, Lake Bluff, Illinois 60044.

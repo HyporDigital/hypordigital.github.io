@@ -1,0 +1,55 @@
+# The homepage of the HyporDigital Social app. Meta, Pinterest and TikTok can list it as the app's website, and a
+# Google OAuth consent screen can use it as the app's homepage. Keep the file name, and keep the app name identical
+# to the name the platforms show (HyporDigital Social). Google's homepage rules need the description of what the app
+# does and the links to the privacy policy and the terms of service. Kept short and general, like
+# keyword-research.yaml.
+# Edit any text, then run:  python build_site.py
+
+file: social.html
+title: HyporDigital Social | HyporDigital
+description: >-
+  HyporDigital Social is HyporDigital's internal app for publishing approved posts to the social media accounts of
+  the brands we manage and reporting on their results.
+heading: HyporDigital Social
+lede: >-
+  HyporDigital Social is the internal app our team uses to publish approved posts to the social media accounts of
+  the brands we manage, and to report on how those posts perform.
+
+sections:
+
+- title: What it does
+  body:
+  - >-
+    The app works with a brand's own Facebook Page, Instagram account, Pinterest account, TikTok account and
+    YouTube channel, once the brand has authorized it. When a person using the app gives the command for an
+    approved post, the app publishes that exact post to the brand's account and records that it went live. It
+    never posts on a timer, and it doesn't reply to comments or messages.
+  - >-
+    It also reads the IDs of the brand's accounts, to confirm each one is the brand's before anything is posted,
+    and the performance of the brand's posts, such as views, likes, comments and shares, for the brand's reports.
+    For YouTube, it uses YouTube API Services.
+  - >-
+    Where a platform hasn't given the app posting access yet, our team posts by hand and the app records the post.
+
+- title: Who uses it
+  body:
+  - >-
+    Only the HyporDigital team, plus the marketing staff of one partner company who work on brands we manage. It
+    isn't offered to the public, and there's no sign-up. The app is made and run by HyporDigital LLC.
+
+- title: How a brand connects its accounts
+  body:
+  - >-
+    Each brand gives access on the platform itself. For Facebook, Instagram and Pinterest, the brand shares its
+    accounts with HyporDigital as a partner, in Meta Business Suite or Pinterest Business Manager. For TikTok and
+    YouTube, the account's owner approves the app on TikTok's or Google's own sign-in screen. The app checks that
+    each account is the one the brand confirmed to us before it keeps a sign-in or publishes anything. A brand can
+    <a href="privacy.html#remove-access">remove this access</a> at any time.
+
+- title: Privacy and terms
+  body:
+  - >-
+    Our <a href="privacy.html">privacy policy</a> explains what data the app uses from these platforms, how long
+    we keep it, how to remove the app's access and how to have your data deleted. Use of the app is covered by
+    our <a href="terms.html">terms of service</a>. Questions go to
+    <a href="mailto:service@hypordigital.com">service@hypordigital.com</a>.

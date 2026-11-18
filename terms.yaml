@@ -1,0 +1,86 @@
+# The terms of service. Meta's app settings, Google's OAuth consent screen and the HyporDigital Social page link to
+# this page's URL (https://hypordigital.com/terms.html), so keep the file name.
+# The YouTube sentence under "YouTube and the other platforms" is required wording (YouTube API Services Developer
+# Policies, III.A.1): keep "agreeing to be bound by the YouTube Terms of Service" and its link.
+# Edit any text, then run:  python build_site.py
+# When the terms change, change `updated:` and the date in the lede too.
+
+file: terms.html
+title: Terms of Service | HyporDigital
+description: >-
+  The terms that apply to hypordigital.com and to HyporDigital's apps, HyporDigital Keyword Research and
+  HyporDigital Social.
+heading: Terms of service
+updated: November 18, 2026
+lede: >-
+  These terms apply when you use hypordigital.com or our apps, HyporDigital Keyword Research and HyporDigital
+  Social. They take effect on November 18, 2026.
+
+sections:
+
+- title: Who we are
+  body:
+  - >-
+    HyporDigital LLC ("HyporDigital," "we," "us" or "our") is an Illinois limited liability company. We run
+    hypordigital.com and our two apps. "You" means anyone who visits the site or uses the apps, including a
+    business that connects its accounts to them.
+
+- title: Agreeing to these terms
+  body:
+  - >-
+    By using the site or the apps, or by connecting an account to the apps, you agree to these terms and to our
+    <a href="privacy.html">privacy policy</a>. If you don't agree, please don't use them.
+  - >-
+    If your business has a separate agreement with us for our services, that agreement governs those services,
+    and it wins wherever it differs from these terms.
+
+- title: Our apps
+  body:
+  - >-
+    Both apps are internal tools. Only our team uses them, plus the marketing staff of one partner company who
+    work on brands we manage. They aren't offered to the public, and there's no sign-up.
+  - >-
+    <a href="keyword-research.html">HyporDigital Keyword Research</a> connects to Google services such as Google
+    Ads, Search Console, Google Analytics and Merchant Center. <a href="social.html">HyporDigital Social</a>
+    publishes approved posts to a brand's own Facebook, Instagram, Pinterest, TikTok and YouTube accounts and
+    reads their results for the brand's reports. Each app works only with accounts a business has chosen to
+    connect.
+
+- title: Connecting your accounts
+  body:
+  - >-
+    Connect only accounts you have the right to give us access to. You can
+    <a href="privacy.html#remove-access">remove our access</a> at any time and
+    <a href="privacy.html#data-deletion">ask us to delete your data</a>, as our privacy policy explains.
+
+- title: YouTube and the other platforms
+  body:
+  - >-
+    HyporDigital Social uses YouTube API Services. By using our apps, you are agreeing to be bound by the
+    <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.
+  - >-
+    Facebook, Instagram, Pinterest and TikTok have their own terms, which apply to your accounts on them and to
+    everything posted there.
+
+- title: No warranties, and limits on liability
+  body:
+  - >-
+    To the extent the law allows, we provide the site and the apps as they are, without warranties of any kind,
+    and HyporDigital isn't liable for any indirect, incidental or consequential damages that come from using them.
+
+- title: Changes to these terms
+  body:
+  - >-
+    We may update these terms. When we do, we'll post the new version here and change the date at the top. Using
+    the site or the apps after a change means you accept the new terms.
+
+- title: Governing law
+  body:
+  - These terms are governed by the laws of the State of Illinois.
+
+- title: Contact us
+  body:
+  - >-
+    Questions about these terms can go to
+    <a href="mailto:service@hypordigital.com">service@hypordigital.com</a>, or by mail to HyporDigital LLC,
+    Lake Bluff, Illinois 60044.

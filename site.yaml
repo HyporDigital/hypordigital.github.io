@@ -44,6 +44,7 @@ footer:
     marketplaces, websites and the systems that connect them.
   line: © 2026 HyporDigital · Lake Bluff, Illinois · Serving brands across the US
   # Keep the Privacy policy link: Google's brand verification checks for it.
+  # Keep the Terms of service link too: Google's homepage rules ask for links to both.
   columns:
   - title: Services
     links:
@@ -60,7 +61,9 @@ footer:
   - title: More
     links:
     - [Privacy policy, privacy.html]
+    - [Terms of service, terms.html]
     - [Keyword Research app, keyword-research.html]
+    - [Social app, social.html]
     - [LinkedIn, https://www.linkedin.com/in/charles-sadler]
 
 # What the business is, for search engines (schema.org ProfessionalService).
