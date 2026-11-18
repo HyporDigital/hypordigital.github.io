@@ -110,8 +110,8 @@ sections:
   - >-
     HyporDigital Social is our internal app for publishing to and reporting on the social media accounts of the
     brands we manage: Facebook Pages and Instagram accounts (both from Meta), Pinterest, TikTok and YouTube. Only
-    our team uses it, plus the marketing staff of one partner company who work on brands we manage. Each brand
-    authorizes its own accounts, and the app works only with accounts a brand has connected.
+    our team uses it. Each brand authorizes its own accounts, and the app works only with accounts a brand has
+    connected.
   - >-
     <strong>What it accesses.</strong> The app reads the IDs and usernames of the accounts a brand connects,
     including ad account IDs where the brand shares them; the brand's own posts on those accounts, with their
@@ -132,8 +132,7 @@ sections:
     access.
   - >-
     <strong>Who it's shared with.</strong> It's shared with the brand it belongs to and with the people who work
-    on that brand: our team and, for the brands they work on, the partner company's marketing staff. Otherwise it
-    goes only to the service providers that store it for us, or where the law requires, as described under How we
+    on that brand, who are our team. Otherwise it goes only to the service providers that store it for us, or where the law requires, as described under How we
     share information. We don't sell it.
   - >-
     <strong>YouTube.</strong> HyporDigital Social uses YouTube API Services. With the channel owner's permission,
