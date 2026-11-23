@@ -179,6 +179,19 @@ under:
       image_alt: Steam rising where hot rock meets the surf, a thin stream of lava at the edge
       # Tried before this: video/lava-surf-glow-loop.mp4 with images/lava-surf-glow.jpg (rejected 11/19).
       focus: "50% 50%"
+  # Product photos in the slides' widgets (ads, product page, email, search results, marketplace), by the
+  # product name the slides use. A name not listed here gets the drawn shoe. The Ridgeline shoes, the two
+  # rival shoes and the socks are made up, so they're generated, unbranded product shots (Gemini, 11/22/2026,
+  # Charles's pick over real photos, since every real catalog shot carried a brand). The full-size files are
+  # in work\website\site-assets\ridgeline-generated\; these are 720x360 crops.
+  product_images:
+    Ridgeline: images/products/ridgeline.webp
+    Ridgeline Waterproof Trail Shoe: images/products/ridgeline.webp
+    Ridgeline Mid: images/products/ridgeline-mid.webp
+    Ridgeline Kids: images/products/ridgeline-kids.webp
+    Summit Low: images/products/summit-low.webp
+    Peak Runner: images/products/peak-runner.webp
+    Trail sock 3-pack: images/products/trail-socks.webp
   # A play's optional `id:` is the anchor the "What we do" rows link to.
   plays:
   # 11/22/2026: every play below is a live scene. Its picture plays out when it comes up, timed in

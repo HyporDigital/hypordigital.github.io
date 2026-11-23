@@ -321,6 +321,16 @@ def ring(d) -> str:
 SHOE = ('<svg class="shoe" viewBox="0 0 64 30" aria-hidden="true"><path d="M3 20.5c0-3.6 1.8-6.6 5.4-7.6l8.2-2.2'
         'c2.6-.7 4.6-2.8 6.1-5.6l.9-1.6 3.4.9c.8 2.9 3.3 5 7 6l13.2 3.1c6 1.4 10.2 4.4 11.4 8.4l.4 1.6H3z"/>'
         '<path d="M3 23.4h58.9v2.4c0 1-.8 1.8-1.8 1.8H4.8c-1 0-1.8-.8-1.8-1.8z"/></svg>')
+# Product photos for the widgets, by product name (filled from `product_images:` in index.yaml by under()).
+PRODUCT_IMAGES: dict = {}
+
+
+def shoe(name="") -> str:
+    """A product's photo in a widget when index.yaml has one for that name, else the drawn shoe."""
+    src = PRODUCT_IMAGES.get(name)
+    return f'<img class="shoe shoe-pic" src="{e(src)}" alt="" loading="lazy" decoding="async">' if src else SHOE
+
+
 LOCK = ('<svg class="lock" viewBox="0 0 16 18" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="1.5"/>'
         '<path d="M5 8V5.5a3 3 0 0 1 6 0V8"/></svg>')
 GLASS = ('<svg class="glass" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5"/>'
@@ -497,7 +507,7 @@ def placement(a, f) -> str:
         return (f'<div class="scr pl-search"><p class="s-sp">{e(f["sponsored"])}</p><p class="s-url"><i>{MARK}</i>{e(a["url"])}</p>'
                 f'<p class="s-h">{e(a["head"])}</p><p class="s-d">{e(a["sub"])}</p><p class="s-links">{links}</p></div>')
     if k == "shopping":
-        cards = "".join(f'<li>{SHOE}<b>{e(n)}</b><em>{e(p)}</em><span>{e(a["store"])}</span></li>' for n, p in a["products"])
+        cards = "".join(f'<li>{shoe(n)}<b>{e(n)}</b><em>{e(p)}</em><span>{e(a["store"])}</span></li>' for n, p in a["products"])
         return f'<div class="scr pl-shop"><p class="s-sp">{e(f["sponsored"])}</p><ul>{cards}</ul></div>'
     if k == "banner":
         return f'<div class="ad ad-banner">{img}<p class="bn-mark">{MARK}</p>{head}{cta}</div>'
@@ -549,7 +559,7 @@ def build(f):
         t += len(b) / 62 + 0.12
     t_sizes, t_cta = t + 0.05, t + 0.25
     t_guide = t_cta + 0.35
-    more = "".join(f'<li class="at" style="{tt(t_guide + 0.4 + j * 0.15)}">{SHOE}<b>{e(n)}</b><em>{e(p)}</em></li>'
+    more = "".join(f'<li class="at" style="{tt(t_guide + 0.4 + j * 0.15)}">{shoe(n)}<b>{e(n)}</b><em>{e(p)}</em></li>'
                    for j, (n, p) in enumerate(a["more"]))
     t_serp = t_guide + 0.4 + len(a["more"]) * 0.15 + 0.4
     t_utm = t_serp + 0.9
@@ -568,7 +578,7 @@ def build(f):
 <p class="bd-url"><span data-type data-at="{t_url}" data-cps="42">{e(a["url"])}</span><em data-type data-at="{t_utm:.2f}" data-cps="70">{e(a["utm"])}</em></p></div>
 <div class="bd-page">
 <p class="bd-nav at drop" style="{tt(t_nav)}"><b>{e(a["logo"])}</b>{nav}{BAG}</p>
-<div class="bd-main"><div class="bd-img at pop" style="{tt(t_img)}">{SHOE}</div>
+<div class="bd-main"><div class="bd-img at pop" style="{tt(t_img)}">{shoe(a["product"])}</div>
 <div class="bd-info"><p class="bd-crumb at" style="{tt(t_title - 0.1)}">{e(a["crumb"])}</p>
 <p class="bd-title"><span data-type data-at="{t_title}" data-cps="38">{e(a["product"])}</span></p>
 <p class="bd-meta at" style="{tt(t_meta)}"><span class="bd-stars">★★★★★</span>{e(a["rating"])}<b>{e(a["price"])}</b></p>
@@ -609,7 +619,7 @@ def journey(f):
     for j, m in enumerate(a["emails"]):
         show = m.get("show")
         if show == "cart":
-            body = f'{SHOE}<p class="em-line">{e(m["line"])}</p>'
+            body = f'{shoe(m.get("product", "Ridgeline"))}<p class="em-line">{e(m["line"])}</p>'
         elif show == "choice":
             body = (f'<p class="jr-opts">{"".join(f"<span>{e(o)}</span>" for o in m["options"])}</p>'
                     f'<p class="em-line">{e(m["line"])}</p>')
@@ -641,7 +651,7 @@ def journey(f):
 <div class="jr-scr" style="{tt(t_s2)}"><p class="jr-when">{e(w2)}<b>{e(s2)}</b></p><div class="scr jr-page">
 <p class="jr-pnav"><b>{e(a["brand"])}</b>{BAG}<i class="jr-badge at pop" style="{tt(t_btn + 0.2)}">1</i></p>
 <p class="jr-ph at" style="{tt(t_s2 + 0.15)}">{e(a["page"])}</p>
-<p class="jr-prod at" style="{tt(t_s2 + 0.3)}">{SHOE}<b>{e(a["product"][0])}</b><em>{e(a["product"][1])}</em></p>
+<p class="jr-prod at" style="{tt(t_s2 + 0.3)}">{shoe(a["product"][0])}<b>{e(a["product"][0])}</b><em>{e(a["product"][1])}</em></p>
 <p class="jr-btn at pop" style="{tt(t_s2 + 0.45)};--c:{t_btn:.2f}">{e(a["cta"])}</p></div></div>
 <i class="jr-arrow at grow" style="{tt(t_a2)}"></i>
 <div class="jr-scr jr-gone" style="{tt(t_s3)}"><p class="jr-when">{e(w3)}<b>{e(s3)}</b></p><div class="scr jr-left">
@@ -665,7 +675,7 @@ def found(f):
     t_src = t_ans + len(a["ai_answer"]) / 95 + 0.1
     t_mk = 4.2
     url, head, desc = a["ad"]
-    shop = "".join(f'<li class="at pop{" fd-own" if j == 0 else ""}" style="{tt(t_shop + j * 0.15)}">{SHOE}<b>{e(n)}</b>'
+    shop = "".join(f'<li class="at pop{" fd-own" if j == 0 else ""}" style="{tt(t_shop + j * 0.15)}">{shoe(n)}<b>{e(n)}</b>'
                    f'<em>{e(pr)}</em><span>{e(st)}</span></li>' for j, (n, pr, st) in enumerate(a["shopping"]))
     o_url, o_head, o_meta = a["organic"]
     m_name, m_rate, m_price, m_badge = a["market"]
@@ -685,7 +695,7 @@ def found(f):
 <p class="fd-a"><span data-type data-at="{t_ans:.2f}" data-cps="95">{e(a["ai_answer"])}</span></p>
 <p class="fd-src at fade" style="{tt(t_src)}"><i>{MARK}</i>{e(a["ai_source"])}</p></div>
 <p class="fd-label at" style="{tt(t_mk - 0.1)}">{e(a["market_label"])}</p>
-<div class="scr fd-market at" style="{tt(t_mk)}">{SHOE}<div><p class="s-sp">{e(a["sponsored"])}</p><b>{e(m_name)}</b>
+<div class="scr fd-market at" style="{tt(t_mk)}">{shoe(m_name)}<div><p class="s-sp">{e(a["sponsored"])}</p><b>{e(m_name)}</b>
 <p class="s-meta"><span class="bd-stars">★★★★★</span>{e(m_rate)}</p><p class="fd-price">{e(m_price)}<em>{e(m_badge)}</em></p></div></div></div>
 </div>
 <ul class="fd-stats">{stats}</ul>
@@ -706,7 +716,7 @@ def seen(f):
     phone_pre = f"""<div class="sn-phone sn-pre"><div class="sn-video"><img src="{e(pr["image"])}" alt="" loading="lazy">
 <span class="sn-adtag">{e(pr["ad"])}</span><span class="sn-skip">{e(pr["skip"])}</span><i class="sn-vbar"></i></div>
 <p class="sn-vt">{e(pr["title"])}</p><p class="sn-ch">{e(pr["channel"])}</p>
-<p class="sn-comp">{SHOE}<b>{e(pr["title"])}</b><span>{e(pr["cta"])}</span></p><p class="sn-lines"><i></i><i></i><i></i></p></div>"""
+<p class="sn-comp">{shoe(pr.get("product", "Ridgeline"))}<b>{e(pr["title"])}</b><span>{e(pr["cta"])}</span></p><p class="sn-lines"><i></i><i></i><i></i></p></div>"""
     phones = "".join(f'<figure class="at" style="{tt(0.4 + j * 0.35)}">{ph}<figcaption>{e(w)}</figcaption></figure>'
                      for j, (ph, w) in enumerate([(phone_feed, fd["where"]), (phone_reel, rl["where"]), (phone_pre, pr["where"])]))
     orders = "".join(f'<li><i></i><b>{e(a["new_order"])}</b><span>{e(what)}</span><em>{e(src)}</em></li>' for src, what in a["orders"])
@@ -964,6 +974,7 @@ def under(d) -> str:
                    f'<i class="loop-fill" aria-hidden="true"></i></li>' for k, n, line in d["steps"])
     body, ringed, total = "", False, 0
     STEP_NAMES.update({k: n for k, n, _ in d["steps"]})
+    PRODUCT_IMAGES.update(d.get("product_images") or {})
     for k, n, line in d["steps"]:
         pic = (d.get("step_images") or {}).get(k)
         if pic:
