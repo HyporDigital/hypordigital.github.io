@@ -1,450 +1,963 @@
-# The homepage. Edit any text, then run:  python build_site.py
-# Blocks run top to bottom in the order listed under `blocks:`.
-# <em>…</em> in a title sets those words in ember.
-# icon: names an icon listed at the top of build_site.py.
-# A work item can take image: (a screenshot in the site folder, e.g. images/work-billiards.jpg) and image_alt:
-# to replace its colour block. Only with the client's OK, since the image can identify them.
+# The hypordigital.com homepage (the "Undercurrent" design, live since 11/22/2026). Edit any text here,
+# then rebuild every page with:
+#   python build_site.py
+# and publish with tools\publish_site.py from the tools repo. Every figure comes from the old site's
+# index.yaml (kept in work\website\site-themes\HyporPlum\). Client names stay out; use the descriptors.
+# The look and motion live in site.css and site.js; the sections are drawn by home.py.
+# The mockup history from before it went live is in work\website\site-redesign\.
 
 file: index.html
-title: HyporDigital | Ecommerce & Performance Marketing Agency
-description: >-
-  HyporDigital grows ecommerce brands with paid media, marketplaces, Shopify
-  websites and connected marketing systems. Based near Chicago, serving the US.
 
-blocks:
+meta:
+  # Google shows about 60 characters of the title and 155 of the description; keep them under that.
+  title: HyporDigital | Ecommerce Marketing Agency for Shopify Brands
+  description: >-
+    Chicagoland ecommerce marketing agency. We build Shopify stores and grow them through Google,
+    Amazon, social and email. Start with a free brand analysis.
 
-- hero:
-    kicker: Ecommerce growth agency · Chicago area
-    title: We grow brands that <em>sell online</em>
-    sub: >-
-      HyporDigital runs the ads, builds the stores and connects the data behind
-      ecommerce and consumer brands. One partner covers paid media, marketplaces,
-      websites, automation and brand building, so nothing falls between agencies.
-    actions:
-    - [Start a project, "mailto:service@hypordigital.com?subject=New%20project", primary]
-    - [See our work, "#work", ""]
-    meta: Serving brands across the US
-    aside:
-      label: Results from client work
-      stats:
-      - ["+223%", "Walmart ad sales, year over year, over the holiday season"]
-      - ["11x", "ROAS across Amazon, Walmart and Wayfair for a full year"]
-      - ["10:1", "return on Google Ads in a store's first 12 months"]
-      - ["2x+", "Amazon return on ad spend while the budget grew 4x"]
+nav:
+  brand: HyporDigital
+  links:
+  - [What we do, "#services"]
+  - [Channels, "#surface"]
+  - [How we grow brands, "#under"]
+  - [Results, "#results"]
+  - [About, "#about"]
+  cta: [Free brand analysis, "#talk"]
 
-- logos:
-    label: Industries we've grown brands in
-    names:
-    - Medical Supply
-    - Veterinary
-    - B2B Wholesale
-    - Luxury Billiards
-    - Arcade Games
-    - Pickleball
-    - Outdoor Games
-    - Sporting Goods
-    - Luxury Jewelry
-    - Luxury Watches
-    - Outdoor Media
-    - Online Gaming
-    - Outdoor Survival
-    - Dental
-    - Sports Teams
+hero:
+  # No line above the headline (Charles, 11/20/2026). Add `eyebrow: "..."` here to bring one back.
+  # The page's one H1: a plain sentence that says what the company does. Keep it short enough for two lines.
+  h1: We grow your brand on every channel you sell on.
+  # ONE CONCEPT ON THIS PAGE (Charles, 11/20/2026): the meeting point. Where everything meets, something
+  # new is made. The lava video is the picture of it, the name (hyporheic) is the word for it, and
+  # "grow" is only ever the plain business word. Don't add water, river, surface or depth language,
+  # and explain the lava in words once only (the About section).
+  tagline: Where it all meets, new ground is made.
+  sub: >-
+    We build Shopify stores and run the marketing 
+    that sends people to them: organic and paid social,
+    search, and retailer websites.
+  # The seven services, shown as a row of links under the sub. Each is [words, where it goes]; they point
+  # at the matching row of the "What we do" section below.
+  services:
+  - [Shopify websites, "#service-shopify"]
+  - [Product listings and SEO, "#service-listings"]
+  - [Google Ads, "#service-google-ads"]
+  - ["Amazon, Walmart and marketplace ads", "#service-marketplaces"]
+  - [Social media and content, "#service-social"]
+  - [Email marketing, "#service-email"]
+  - [Analytics and reporting, "#service-analytics"]
+  actions:
+  - [Get a free brand analysis, "#talk"]
+  - [See how we grow brands, "#under"]
+  note:
+    term: hy·por·he·ic
+    kind: adjective
+    text: >-
+      Of the place where two waters meet and new life starts. It's where our name comes from, and
+      it's how we work: where your channels meet.
+  # Step 1 of the page's water-to-lava picture sequence. Real photo, free-license stock (Unsplash), linked
+  # from Unsplash for this mockup. Before it: images/cinematic-stream.jpg (generated).
+  # The hero is the lava video since 11/20/2026 (licensed, Adobe Stock 215143413, the same clip as the
+  # footer). `image` is the still shown while it loads. Delete the `video` line to show the still alone.
+  # The underwater photo used before:
+  # image: "https://images.unsplash.com/photo-1602287389013-cb4321544a54?w=2400&q=75&auto=format&fit=crop"
+  image: images/lava-ocean-entry-video-still.jpg
+  video: video/lava-ocean-entry-loop.mp4
+  image_alt: Two streams of lava pouring off dark rock into the ocean, wrapped in blue-grey steam
+  # Which part of the photo stays in view when it is cropped (left-right, top-bottom).
+  image_focus: "50% 50%"
+  # Tried before this: photo-1506875644286-0fa3dc4df91f (dark water from above).
 
-- figures:
-    kicker: Results
-    title: Every dollar tied to <em>growth</em>
-    intro: >-
-      We judge our work by what it does for revenue and margin, not by clicks
-      or impressions.
-    items:
-    - ["800%", "more effective Google Ads on 40% less spend"]
-    - ["+200%", "website traffic after rebuilding a brand's online store"]
-    - ["43%", "of a company's total sales driven by the ad program we run"]
-    - ["11%", "of company revenue from a sales channel we opened in under a year"]
+# What we do: seven plain rows right after the hero. Each has an id (the hero's service links point at
+# it), a heading, one sentence, and a link [words, where it goes] to the part of the page that shows
+# that work. The play ids it points at are set with `id:` on the plays further down.
+services:
+  id: services
+  title: What we do
+  tiles:
+  - id: service-shopify
+    title: Shopify website design and development
+    text: Stores built to sell, with collection pages, buying guides, tracking and emails ready on launch day.
+    link: [See what ships with a store, "#store-build"]
+  # Added 11/20/2026 (second pass). Its link points at the listings play under the Create step.
+  - id: service-listings
+    title: Product listing and SEO optimization
+    text: >-
+      Product titles, descriptions and specs rewritten around the words buyers search, in your
+      brand's voice, and structured so Google and AI shopping assistants can read them.
+    link: [See a product page built, "#store-build"]
+  - id: service-google-ads
+    title: Google Ads management
+    text: Search, Shopping and YouTube campaigns aimed at people already looking for what you sell.
+    link: [See it show up in search, "#search-ads"]
+  - id: service-marketplaces
+    title: Amazon, Walmart and marketplace advertising
+    text: Listings and ads on Amazon, Walmart, Wayfair and other retailers.
+    link: [See marketplace results, "#results"]
+  - id: service-social
+    title: Social media content and paid social
+    text: One shoot turned into posts and ads for Instagram, Facebook, TikTok, Pinterest and YouTube.
+    link: [See every ad from one campaign, "#social-content"]
+  - id: service-email
+    title: Ecommerce email marketing
+    text: Custom welcome series, abandoned cart, and post-purchase emails that bring shoppers back.
+    link: [Follow one recovered cart, "#cart-recovery"]
+  - id: service-analytics
+    title: Ecommerce analytics and reporting
+    text: Every channel's numbers in one place, and a monthly report that shows which change moved which number.
+    link: [See the report you get, "#reporting"]
 
-- services:
-    id: services
-    kicker: What we do
-    title: Connected services, <em>one</em> accountable team
-    intro: >-
-      Brands usually hire one agency for ads, another for the website and a
-      consultant for the data. We do all three, and we build them to work together.
-    items:
-    - title: Paid media & marketplaces
-      icon: ads
-      text: >-
-        Campaigns run against the number you care about, whether that's ROAS, cost per
-        acquisition or margin. Budget moves to what's working every week, across search,
-        social, retail media and the marketplaces where your customers already shop.
-      tags: [Google Ads, Performance Max, YouTube, Meta, TikTok, Pinterest, Reddit, Amazon Ads,
-             Amazon DSP, Walmart, Wayfair, Home Depot, Target Roundel, Criteo]
-    - title: Websites & ecommerce
-      icon: web
-      text: >-
-        Stores, collection pages and buying guides built to convert the traffic you pay
-        for, then tested and improved after launch. We handle product data and SEO too,
-        so your catalog reads right everywhere it's sold.
-      tags: [Shopify, WooCommerce, Landing pages, Collection pages, Buying guides, CRO,
-             A/B testing, SEO, Product data]
-    - title: Systems & automation
-      icon: systems
-      text: >-
-        We connect ad platforms, your store, your ERP and inventory into one view, then
-        automate the reporting, monitoring and busywork that eats your team's week.
-      tags: [Data pipelines, Dashboards, ERP & CRM integration, API integrations,
-             Price monitoring, Email automation, AI workflows]
-    - title: Brand & content
-      icon: brand
-      text: >-
-        Go-to-market plans, brand voice, photo and video direction, and content systems
-        that keep every channel fed, from a product launch to a YouTube series.
-      tags: [Go-to-market, Brand strategy, Photo shoots, Video, Social content,
-             Influencer marketing, Events & sponsorships]
+surface:
+  id: surface
+  marker: Where we run it
+  lead: >-
+    Wherever your customers search, scroll and shop, your brand should be the one they find. We run
+    all of it as one program.
+  groups:
+  - label: Search and video
+    items: [Google Search, Shopping, Performance Max, Display, YouTube]
+  - label: Social
+    items: [Meta, TikTok, Pinterest, Reddit]
+  - label: Marketplaces and retail media
+    items: [Amazon, Walmart]
+  - label: Your Webstore
+    items: [Shopify stores, Collection pages, Buying guides, Landing pages, SEO]
+  - label: After the first visit
+    # The full funnel after the first visit (11/20/2026 second pass).
+    # Each item stays on one line in giant type, so keep every one under about 18 characters or the
+    # page scrolls sideways ("Abandoned cart and browse emails" did).
+    items: [Retargeting Ads, Browse Abandonment, Cart Abandonment, Welcome Series, Post Purchase]
+  aside:
+    figure: 15+
+    text: sales channels managed, with one partner accountable for all of them.
+  # The line that hands the page from the channels to the loop.
+  handoff: Once you're in front of the right people, here's how we turn that into growth.
 
-- work:
-    id: work
-    kicker: Our work
-    title: Brands we've helped <em>grow</em>
-    intro: >-
-      From long-established wholesale brands going direct for the first time to brands
-      built from scratch, here's what we've done and what it delivered. Client names are
-      kept confidential.
-    items:
-    - brand: Premium billiards brand
-      category: Brand + ecommerce launch
-      icon: table
-      headline: Taking a decades-old wholesale brand direct-to-consumer
-      text: >-
-        A brand that had only ever sold through retailers. We repositioned it with a new
-        strategy, personas and product story, then planned its first direct-to-consumer
-        store and wrote the collection pages, buying guides, email automations and product
-        specs behind it. Every launch offer was designed to protect the pricing its retail
-        partners rely on.
-      results:
-      - ["2x+", "year-over-year sales for a flagship collection on Wayfair"]
-      tags: [Brand strategy, Shopify, Launch strategy, Buying guides, Email flows, Product data]
-    - brand: Game-table & outdoor-games brand
-      category: Retail media
-      icon: cart
-      headline: Retail media growth at the biggest US retailers
-      text: >-
-        Air hockey, game tables, dartboards and outdoor games sold through Amazon, Walmart,
-        Wayfair, Target, Home Depot and the warehouse clubs. We run its retail media with
-        holiday takeover plans, keyword and competitor targeting, and retailer business
-        reviews built on our own reporting.
-      results:
-      - ["+223%", "Walmart ad sales over the holiday season, year over year"]
-      - ["5", "retail media networks managed"]
-      tags: [Amazon Ads, Walmart, Wayfair, Target, Home Depot, Business reviews]
-    - brand: Arcade-game brand
-      category: Go-to-market
-      icon: joystick
-      headline: Go-to-market for a home arcade brand
-      text: >-
-        A go-to-market plan from brand strategy and personas to marketplace merchandising
-        and paid media, with a focused ad push on its arcade basketball line.
-      results:
-      - ["+30%", "average monthly sales within three months"]
-      - ["46%", "of those sales driven by ads"]
-      - ["~8:1", "return on spend from the focused ad push"]
-      tags: [Brand strategy, Go-to-market, Marketplace growth, Retail media]
-    - brand: Pickleball brand
-      category: Brand launch
-      icon: ball
-      headline: Launching a pickleball brand with a cause behind it
-      text: >-
-        A Shopify launch backed by Google, Meta, TikTok, Amazon and Walmart, influencers
-        and tournament sponsorships, plus a ball-recycling program that gave the brand a
-        story players care about.
-      results:
-      - ["2.2M", "pickleballs kept out of landfills"]
-      - ["3.3M", "launch campaign impressions"]
-      - ["6+", "influencers at launch"]
-      tags: [Shopify, Paid social, Influencers, Sponsorships, Cause marketing, Email flows]
-    - brand: Multi-brand sporting goods company
-      category: Portfolio
-      icon: chart
-      headline: One ad program and data system across every brand and retailer
-      text: >-
-        The parent company behind several of the brands above. We built the omnichannel ad
-        program, onboarded new retail media networks such as Target and Home Depot, and
-        joined ad performance, product, inventory and revenue into one live view for
-        leadership.
-      results:
-      - ["11x", "ROAS across Amazon, Walmart and Wayfair for a full year"]
-      - ["43%", "of total sales driven by ads"]
-      tags: [Retail media, Amazon DSP, Google Ads, Meta, Data warehouse, Dashboards]
-    - brand: Luxury jeweler
-      category: Ecommerce
-      icon: gem
-      headline: Better search results on a much smaller budget
-      text: >-
-        We consolidated scattered websites into one ecommerce store, restructured paid
-        search and built customer personas from internal and outside data. We also ran
-        co-op campaigns with luxury watch brands across social, billboards, print and events.
-      results:
-      - ["800%", "more effective Google Ads"]
-      - ["40%", "less ad spend"]
-      - ["+200%", "site traffic"]
-      tags: [Google Ads, Ecommerce platform, Personas, Co-op marketing, Out-of-home]
-    - brand: Medical & veterinary supplier
-      category: B2B
-      icon: medical
-      headline: A new procurement channel opened from zero
-      text: >-
-        Institutional buyers purchase through procurement marketplaces, so we negotiated
-        the supplier's entry into a new one, built out its listings and ran the channel
-        alongside an ERP and CRM rollout that tied sales, catalog and customer data together.
-      results:
-      - ["11%", "of total company revenue from the new channel"]
-      - ["<1 yr", "from zero to that share"]
-      tags: [Procurement marketplaces, B2B ecommerce, ERP & CRM, Catalog management]
-    - brand: Medical & veterinary store
-      category: Direct-to-consumer
-      icon: store
-      headline: Profitable search ads in a heavily regulated category
-      text: >-
-        A consumer store for medical and veterinary products, sold on its own site and
-        across Amazon, eBay and Walmart. We built paid search that works within
-        medical-device ad rules and lifecycle email segmented by purchase history.
-      results:
-      - ["10:1", "return on Google Ads in the first 12 months"]
-      - ["90K", "products in the catalog"]
-      - ["4", "sales channels"]
-      tags: [Google Ads, Amazon, eBay, Walmart, Lifecycle email, Catalog management]
-    - brand: Outdoor adventure media brand
-      category: Content brand
-      icon: camera
-      headline: A content brand built from scratch
-      text: >-
-        An outdoor-adventure brand built from the ground up: brand identity and
-        voice, a documentary-style YouTube series, Shorts for Instagram and TikTok, and
-        an AI-assisted system for research, SEO and cross-channel publishing.
-      tags: [Brand identity, YouTube, Short-form video, SEO, Content systems]
-
-- analysis:
-    id: analysis
-    kicker: Free brand analysis
-    title: See your brand the way <em>your market</em> sees it
-    intro: >-
-      Send us your brand name and an email address. We'll research how you show up
-      online, from search and reviews to ads and competitors, and send you a graded
-      report with the three things we'd fix first.
-    gets_label: What's in your report
-    gets:
-    - title: A scorecard across 11 growth areas
-      icon: chart
-      text: >-
-        Search demand, Google rankings, marketplace rankings, website SEO, page speed,
-        site quality, reviews, ad reach, checkout and trust, AI search visibility and
-        brand consistency. Each one is graded A to D against a stated standard, so you
-        can see exactly what was measured.
-    - title: How you stack up against your rivals
-      icon: search
-      text: >-
-        Wherever we can measure them, your numbers sit next to the brands you compete with, so a grade comes with
-        context, like 2nd of 5 on search demand, or 3 of 4 rivals ahead of you on page speed.
-    - title: Your advertising, mapped
-      icon: ads
-      text: >-
-        Which ad platforms you're on, the creative and offers running now, how deep you
-        discount, and how often you email and publish. You'll see where the gaps are
-        before a competitor finds them.
-    - title: Three priorities to start with
-      icon: brand
-      text: >-
-        The changes most likely to grow revenue, picked across every area and checked
-        against the data before they reach you. Each one says what to do and why.
-    sample:
-      label: Example scorecard
-      brand: Your brand
-      overall: C
+under:
+  id: under
+  marker: How we grow a brand
+  title: How we turn those channels into sales
+  intro: >-
+    We run a brand's marketing as one loop. Each step feeds the next, and every pass around starts
+    from better numbers than the last.
+  # What a screen reader calls the row of steps.
+  steps_label: The seven steps
+  # The seven steps, in order. Each play below names the step it belongs to with `step:`.
+  steps:
+  - [learn, Learn, "See where you stand against your market."]
+  - [integrate, Integrate, "Bring every account and its numbers into one place."]
+  - [strategize, Strategize, "Decide what runs, where, and why."]
+  - [create, Create, "Turn one idea into everything it needs."]
+  - [execute, Execute, "Put it in front of buyers and keep it there."]
+  - [report, Report, "Show what each change did."]
+  - [iterate, Iterate, "Feed what worked into the next round."]
+  # A closing line under the stage is optional: add `loop_back: <words>` here to show one (taken out
+  # 11/22/2026, since the stage ends on the ratchet).
+  # Added 11/22/2026: the steps play as one stage instead of a long scroll. One play shows at a time
+  # and moves on by itself; the row of steps above it fills with the ember line as the loop runs.
+  # It waits while the pointer is over it, never moves by itself on phones or for visitors who turn
+  # motion off, and without the script every play shows in a list. The words are the buttons' names
+  # for screen readers.
+  player:
+    seconds: 10
+    label: The seven steps, one play at a time
+    prev: Previous
+    next: Next
+    pause: Pause
+    play: Play
+    # To make the stage go back to a step other than the first after the last play, add
+    # loop_to: <step key>, e.g. loop_to: strategize (taken out 11/22/2026: it goes back to the start).
+  # A wide moving strip above a step's opener. Step 4 of the page's water-to-lava picture sequence:
+  # the water at the foot of the lava, cut from the licensed video (Adobe Stock 215143413). The image
+  # is the still shown while the clip loads.
+  step_images:
+    execute:
+      image: images/lava-ocean-steam.jpg
+      image_alt: Steam rising where hot rock meets the surf, a thin stream of lava at the edge
+      # Tried before this: video/lava-surf-glow-loop.mp4 with images/lava-surf-glow.jpg (rejected 11/19).
+      focus: "50% 50%"
+  # A play's optional `id:` is the anchor the "What we do" rows link to.
+  plays:
+  # 11/22/2026: every play below is a live scene. Its picture plays out when it comes up, timed in
+  # the build script, and `seconds:` sets how long it stays up. Scorecard, connect, plan, store, sale
+  # and social are the earlier, still layouts; the build script still knows them.
+  - type: scan
+    id: brand-audit
+    step: learn
+    seconds: 14
+    title: Find where the growth is hiding
+    text: >-
+      Before we spend a dollar, we measure your brand against your market: how many people
+      search for what you sell, who outranks you on Google and the marketplaces, what your reviews say,
+      and what your rivals are running. You get a grade in 11 areas, so you can see what's already
+      working and what's holding you back.
+    grow: You start with a plan that builds on your strengths and fixes your weakest spots at the same time.
+    link: [Get yours free, "#talk"]
+    # The analysis runs on screen: each area is checked and graded in turn, a line says what's being
+    # read, then the overall grade lands and the first moves replace the running lines.
+    art:
+      heading: Brand analysis
+      site: yourbrand.com
+      running: Analyzing
+      done: 11 areas graded
+      checking: Checking
+      overall_label: Overall
+      # Each area: [name, grade, score out of 100]. The overall score is the mean of the scores, and
+      # its grade follows the same bands (A 85+, B 70+, C 55+, D 40+).
       areas:
-      - [Search demand, B]
-      - [Google ranking, C]
-      - [Marketplace ranking, B]
-      - [Website SEO, D]
-      - [Page speed, C]
-      - [Site quality, B]
-      - [Reviews, A]
-      - [Ad reach, C]
-      - [Checkout & trust, B]
-      - [AI search visibility, D]
-      - [Brand consistency, B]
+      - [Search demand, B, 74]
+      - [Google ranking, C, 61]
+      - [Marketplace ranking, B, 72]
+      - [Website SEO, D, 44]
+      - [Page speed, C, 58]
+      - [Site quality, B, 76]
+      - [Reviews, A, 91]
+      - [Ad reach, C, 63]
+      - [Checkout and trust, B, 71]
+      - [AI search visibility, D, 42]
+      - [Brand consistency, B, 73]
+      # Which grades are strengths and which are gaps, and the tag each kind gets on the card.
+      strengths: [A]
+      strength_tag: Working
+      gaps: [D]
+      gap_tag: Fix first
+      # What the analysis says it's doing while it runs, one line at a time.
+      log:
+      - Measuring how many people search for what you sell
+      - Ranking your pages against four rivals on Google and Amazon
+      - Reading 312 reviews for what buyers praise and complain about
+      - Testing your product pages on a phone
+      - Asking AI assistants the questions your buyers ask
       first_label: Where we'd start
       first:
+      - Put your A-grade reviews in front of buyers on every product page
       - Fix the product pages Google can't read
       - Get named in AI search answers for your category
-      - Show your reviews where people decide to buy
-      note: Grades and priorities here are an illustration. Yours come from your brand's own data.
-    steps_label: How it works
-    steps:
-    - title: Tell us your brand
-      text: >-
-        Your brand name and where to send the report. Add your website if another company
-        shares your name, so we analyze the right one.
-    - title: We do the research
-      text: >-
-        We work from public data: your site, search demand, reviews, marketplaces, ads
-        and competitors. There's nothing to install and we never ask for logins.
-    - title: You get the report
-      text: >-
-        It comes by email with your scorecard, rival standings and three priorities.
-        If you'd like help with any of it, reply and we'll talk. If not, it's yours to keep.
-    form:
-      title: Request your free analysis
-      text: Two fields, and we'll take it from there.
-      brand_label: Brand name
-      brand_hint: e.g. Northline Outdoor
-      email_label: Email
-      email_hint: you@yourbrand.com
-      site_label: Website
-      site_optional: (optional)
-      site_hint: yourbrand.com
-      button: Send my brand
-      fine: >-
-        We use your email only to send your analysis and follow up on it. See our
-        <a href="privacy.html">privacy policy</a>.
-      error: >-
-        That didn't go through. Email <a href="mailto:service@hypordigital.com">service@hypordigital.com</a>
-        with your brand name and we'll get started.
-      success_title: Got it
-      success: We've got <b></b> on the list. Your analysis will arrive by email.
-      # Shown when there's no endpoint and the visitor's email app opens instead: nothing is sent yet.
-      mail_title: One more step
-      mail_text: >-
-        Your email app should open with the request for <b></b> ready to send. If it doesn't,
-        email <a href="mailto:service@hypordigital.com">service@hypordigital.com</a>.
-      # Where the form posts: the web-app URL of form-relay.gs (work\website\form-relay\).
-      # Blank opens the visitor's email app with the request filled in instead.
-      endpoint: "https://script.google.com/macros/s/AKfycbx8cKqnY4fkxdsPoGFdNYFQ-nJ0f5gwGwrh-bByQNrvaX-jLsCAiKkpyzKeBac00elp/exec"
-      # Extra fields the form relay needs, such as an access key. name: value.
-      hidden: {}
-      # Google Ads conversion to fire on a request, as AW-ID/label. Blank fires none.
-      ads_conversion: ""
-      # The Google Analytics event sent once a request is confirmed stored. generate_lead is Google's own
-      # event for a lead from a form. Blank sends none. Analytics' automatic form_submit never counts this
-      # form, because the page sends the request itself instead of letting the browser submit it.
-      analytics_event: generate_lead
-      # Sent with the event as lead_source, so this form can be told apart from other lead sources later.
-      lead_source: Free analysis form
+      # Every card's `annotation` is its one small orange label.
+      annotation: Build on the A. Fix the two Ds.
 
-- systems:
-    id: systems
-    kicker: Technical infrastructure
-    title: Your marketing, <em>connected</em>
-    intro: >-
-      Good marketing decisions need clean data and fewer manual steps. We design and
-      build the infrastructure that joins your platforms together and keeps it running.
-    points:
-    - Every ad platform, marketplace and store in one view
-    - Orders, inventory and pricing synced automatically
-    - Reporting tied to revenue and margin, not clicks
-    - Alerts when prices, stock or listings break
-    diagram:
-      label: Ad platforms, marketplaces, the store, ERP and email feed one data model, which drives dashboards, inventory sync, price alerts and reports
-      sources: [Google & Meta Ads, Amazon & Walmart, Shopify store, ERP & 3PL, Email & CRM]
-      hub: "One data\nmodel"
-      outputs: [Live dashboards, Inventory sync, Price alerts, Automated reports]
-    items:
-    - title: Unified marketing data
-      icon: data
-      text: >-
-        Ad exports from every retailer and platform land in one database with your product,
-        inventory and revenue data, and dashboards show performance and business health in
-        real time.
-      example: About 1M rows of ad data in one model
-    - title: Retailer, 3PL & ERP integrations
-      icon: link
-      text: >-
-        Order, ship-notice and inventory feeds between retailers, warehouses, your ERP and CRM,
-        so orders confirm themselves and stock stays accurate everywhere you sell.
-      example: Five retailers connected to two 3PL warehouses
-    - title: Inventory & product data
-      icon: box
-      text: >-
-        Stock levels sync from your ERP automatically, with a history of every stockout and
-        restock, and a product database that keeps specs consistent across channels.
-      example: Hourly inventory sync with stockout tracking
-    - title: Price & listing monitoring
-      icon: price
-      text: >-
-        Automated checks of live retailer prices and listings against your price sheet
-        and product master, so violations and broken listings surface fast.
-      example: MAP compliance monitored across 12 retailers
-    - title: Lifecycle & email automation
-      icon: mail
-      text: >-
-        Browse, cart and checkout recovery plus segmented lifecycle flows
-        that keep selling after the first visit.
-      example: 42% of email sales from abandonment flows
-    - title: AI research & workflows
-      icon: ai
-      text: >-
-        Custom AI agents and workflows for brand and competitor research, search-demand
-        analysis, content production and reporting, plus training so your team can use them.
-      example: Brand audits, keyword research & content pipelines
-
-- steps:
-    id: process
-    kicker: How we work
-    title: From first look to <em>steady growth</em>
-    intro: >-
-      Every engagement starts with research, so the plan is built on what's actually
-      happening in your market.
-    items:
-    - title: Research
-      text: >-
-        We audit your brand from the outside: your site, ads, reviews, competitors and
-        how many people search for what you sell.
-    - title: Plan
-      text: >-
-        You get a focused plan with the changes most likely to grow revenue, what each
-        one costs and how we'll measure it.
-    - title: Build and run
-      text: >-
-        We build the campaigns, pages, systems and automations, launch them and manage
-        them day to day.
-    - title: Measure and improve
-      text: >-
-        Reporting is tied to revenue and reviewed with you on a set schedule. What
-        works gets more budget and what doesn't gets cut.
-    note: >-
-      Keyword research runs on <a href="keyword-research.html">HyporDigital
-      Keyword Research</a>, our own research app.
-
-- about:
-    id: about
-    kicker: About HyporDigital
-    title: The depth of an in-house team, <em>without the overhead</em>
-    copy:
-    - >-
-      HyporDigital brings strategy, paid media, web development, data engineering and
-      brand building under one roof. Clients get senior-level attention on their account and one
-      partner accountable for the whole picture.
-    - >-
-      The agency is led by Charles Sadler, a former Chief Operating Officer and marketing
-      director with more than 10 years running ecommerce, paid media and marketplaces
-      for manufacturers, retailers and distributors. That operating background is why
-      our work ties every recommendation to revenue and margin.
-    - >-
-      We pair that experience with our own research, data and automation tools, which
-      lets us move faster and cover more ground for every client.
-    facts:
-    - [Brands grown, "9"]
-    - [Sales channels managed, "15+"]
-    - [Largest catalog managed, "90K+"]
-    - [Years of experience, "10+"]
-    - [Industries, "Sporting goods, luxury retail, medical supply, media"]
-    - [Certification, Google AI Essentials]
-
-- cta:
-    id: contact
-    title: Tell us what you're trying to <em>grow</em>
+  # Added 11/20/2026 from work\strategy\value-messaging (section 2, Learn the brand). Reworded 11/22:
+  # the voice comes from what the brand tells us plus what the analysis found, held to the brand's
+  # own truths. On screen a questionnaire fills in, the sources light up, and it all turns into the
+  # guide.
+  - type: voice
+    step: learn
+    seconds: 15
+    title: Your brand, in your voice
     text: >-
-      Send a few lines about your brand, where it sells today and what you want next.
-      We'll reply with whether we're a fit and how we'd start.
-    actions:
-    - [Email service@hypordigital.com, "mailto:service@hypordigital.com?subject=New%20project", primary]
-    - [Connect on LinkedIn, "https://www.linkedin.com/in/charles-sadler", ""]
+      We start with what you tell us: your audience, what they love, and how you speak to your audience.
+       Then we add what the brand analysis found, from what your reviews say
+      to how your rivals talk. All of it, held to your brand's own voice, becomes the guide we write
+      every page, ad and email from.
+    grow: Your marketing sounds like you from the first draft, a consistent experience from start to finish.
+    art:
+      form_heading: Brand questionnaire
+      form_sub: Filled in by your team
+      # Each: [question, the answer that types in]
+      questions:
+      - ["Who buys from you?", "Weekend hikers who'd rather buy once and buy well."]
+      - ["What do they love most?", "Shoes that feel broken in on day one."]
+      - ["How should you sound?", "Plainspoken and outdoorsy. Humble."]
+      - ["What's always true about you?", "Every pair is trail-tested before it ships."]
+      - ["What should we never say?", "Cheapest. Extreme. Barefoot."]
+      sources_label: Combined with
+      sources: [Your answers, Brand analysis, Collected reviews, Website messaging, Rival messaging, Product details]
+      combining: Combining sources
+      guide_heading: Brand guide
+      guide_sub: Your brand
+      # Each line: [what it covers, the line, where it came from]
+      guide:
+      - [Voice, "Plainspoken, outdoorsy, humble", Your answers]
+      - [What we lead with, Broken in on day one, Collected reviews]
+      - [Proof we can use, 4.8 stars from 312 reviews, Brand analysis]
+      - [How we stand apart, Wide sizes rivals don't make, Rival messaging]
+      - [Facts we cite, "Waterproof, 10.2 oz, 4 mm drop", Product details]
+      - [Truths we never bend, Every pair is trail-tested before it ships, Your answers]
+      - [Words we never use, "Cheapest, extreme, barefoot", Your answers]
+      - [How we look, "Rugged outdoor brand, earth tones of forest green and brown", Website messaging]
+      annotation: Building the brand foundation.
+
+  # Execute, reworked 11/22/2026. Create makes the assets and the campaigns; Execute is all of it live
+  # and visible. Two scenes: where buyers search (Google, Shopping, AI answers, marketplaces), then
+  # where they scroll, with the sales coming in. The five-searches and audience-ladder plays this step
+  # had before are in Legacy Versions\2026-11-22_before-execute-rework\undercurrent.yaml.
+  - type: found
+    id: search-ads
+    step: execute
+    seconds: 15
+    title: Found wherever they search
+    text: >-
+      On launch day it all goes live. Your store shows up in Google's results and Shopping, your ads
+      take the top of the page, your products lead the marketplace searches, and AI assistants
+      recommend you by name when buyers ask what to get.
+    grow: When a buyer goes looking, your brand is the one they find, wherever they look.
+    proofs:
+    - ["10:1", "return on Google Ads in a store's first 12 months"]
+    - ["+223%", "Walmart ad sales over the holiday season, year over year"]
+    art:
+      live: Live
+      went_live: "Launch day, 9:00 am"
+      search_label: Google search
+      query: waterproof trail shoes wide
+      sponsored: Sponsored
+      ad: [yourbrand.com, Wide Waterproof Trail Shoes | Broken In on Day One, Regular and wide sizes. Free returns.]
+      shopping_label: Shop trail shoes
+      # Each: [product, price, store]. The first is the brand's own.
+      shopping: [[Ridgeline, "$148", Your Brand], [Summit Low, "$129", Trailshop], [Peak Runner, "$139", Outfitters Co.]]
+      organic: ["yourbrand.com › trail-shoes", Ridgeline Waterproof Trail Shoe | Wide Sizes, "4.8 (312) · $148 · In stock"]
+      ai_label: AI answers
+      ai_prompt: What are the best waterproof trail shoes for wide feet?
+      ai_answer: >-
+        For wide feet, a strong pick is the Ridgeline from Your Brand. It's made in a true wide, it's
+        waterproof, and at 10.2 oz it's light for a waterproof shoe. Hikers in 312 reviews say it feels
+        broken in on day one.
+      ai_source: yourbrand.com
+      market_label: Marketplace
+      market: [Ridgeline Waterproof Trail Shoe, "4.8 · 312 ratings", "$148", Best seller in Trail Running]
+      # Live tallies under the screens: [label, starting number, how much it can climb at a time]
+      stats: [[Impressions today, 48210, 60], [Clicks, 2904, 6], [Orders, 61, 1]]
+
+  - type: seen
+    id: retargeting
+    step: execute
+    seconds: 15
+    title: Seen wherever they scroll, and selling
+    text: >-
+      The campaign runs in the feeds your buyers already watch, from Instagram and TikTok to YouTube and
+      Pinterest, with follow-ups for anyone who looked and left. Every placement is tracked, so you can
+      watch the orders come in and see which ad brought each one.
+    grow: Your brand stops being one more option and becomes the one buyers keep seeing, and buying.
+    proofs:
+    - ["43%", "of a company's total sales driven by the ad program"]
+    art:
+      handle: yourbrand
+      sponsored: Sponsored
+      # The same ads as the campaign above, now running. The feed's first post is someone else's.
+      feed:
+        where: Instagram feed
+        post_handle: trailmiles
+        post_image: "images/photo-1533240332313-0db49b459ad6-w700.webp"
+        image: "images/photo-1504025468847-0e438279542c-w700.webp"
+        head: Dry feet, mile after mile
+        cta: Shop now
+      reel:
+        where: TikTok
+        image: "images/photo-1718248028293-934f04a578db-w700.webp"
+        focus: "46% 40%"
+        head: Creek crossing? Keep walking.
+        cta: Shop now
+      preroll:
+        where: YouTube
+        image: "images/photo-1530143311094-34d807799e8f-w900.webp"
+        ad: "Ad · 0:12"
+        skip: Skip ad
+        title: Ridgeline trail test, 50 miles
+        channel: Your Brand
+        cta: Shop now
+      sales_label: Sales today
+      # Each new order adds one of these, picked at random.
+      sales_steps: [148, 36, 168, 148, 78]
+      orders_label: Orders coming in
+      new_order: New order
+      # Each: [where it came from, what was bought]
+      orders:
+      - [Instagram, Ridgeline · $148]
+      - [Google Shopping, Trail sock 3-pack · $36]
+      - [Email, Ridgeline Mid · $168]
+      - [TikTok, Ridgeline · $148]
+      - [YouTube, Ridgeline Kids · $78]
+      - [Search ad, Ridgeline · $148]
+      - [Pinterest, Ridgeline · $148]
+
+  # The Create step, reworked 11/22/2026. Order: the campaign (right after the launch plan), the store
+  # (the listings play is folded into it), then one shopper's path to the order.
+
+  # Every ad one launch needs, cut from one shoot. The campaign is the made-up brand's trail shoe
+  # launch (the same shoe as the store and the shopper below); before 11/22 it was four placements
+  # of an ad for our own free brand analysis (Legacy Versions\2026-11-22_before-live-scenes\).
+  # Photos (11/22, at Charles's ask): trails, mountains and runners, since it's a trail shoe. They
+  # step outside the page's water-to-lava picture order; the creek crossing on the reel keeps the
+  # water in it. All real and free (Unsplash License, the free filter), linked for the mockup and
+  # graded alike in the CSS. Shoes with a visible brand mark were left out. Each photo is used once.
+  # Each ad's `stage` is its job in the funnel.
+  - type: campaign
+    id: social-content
+    step: create
+    seconds: 16
+    title: One campaign. Every ad it needs.
+    text: >-
+      We plan the campaign once and make everything it needs from the same shoot: feed, Story and
+      carousel ads, short video for Reels, TikTok and Shorts, pins, search and Shopping ads, display
+      banners, the launch email and the homepage. Every piece carries the same idea, sized and written
+      for where it runs.
+    grow: Your launch looks like one campaign everywhere it runs, and you can see which placement sold.
+    proofs:
+    - ["3.3M", "launch campaign impressions for a pickleball brand"]
+    shoot: One shoot
+    shoot_image: "images/photo-1711466093648-1adfe1664678-w400.webp"
+    count_label: placements, one campaign
+    stages: [[aware, Awareness], [consider, Consideration], [convert, Conversion]]
+    handle: yourbrand
+    sponsored: Sponsored
+    ads:
+    - kind: reel
+      where: Reels, TikTok, Shorts
+      stage: aware
+      image: "images/photo-1530792271526-7ddf516473b3-w900.webp"
+      focus: "72% 50%"
+      head: Creek crossing? Keep walking.
+      cta: Shop the launch
+    - kind: story
+      where: Instagram Stories
+      stage: aware
+      image: "images/photo-1718248028293-934f04a578db-w900.webp"
+      focus: "46% 40%"
+      head: "New: the Ridgeline"
+      sub: Waterproof. Made in wide.
+      cta: Shop the launch
+    - kind: feed
+      where: Facebook and Instagram feed
+      stage: consider
+      image: "images/photo-1504025468847-0e438279542c-w900.webp"
+      focus: "58% 45%"
+      head: Dry feet, mile after mile
+      sub: The Ridgeline is here, in regular and wide.
+      cta: Shop now
+    - kind: carousel
+      where: Carousel
+      stage: consider
+      cards:
+      - [Waterproof, "images/photo-1793415486840-34ffd80b1dd3-w600.webp", "50% 60%"]
+      - [Made in wide, "images/photo-1698732662028-2443c4acd739-w600.webp", "45% 55%"]
+      - [10.2 oz, "images/photo-1700832623457-7335c91bdb23-w600.webp", "60% 55%"]
+      cta: Shop now
+    - kind: pin
+      where: Pinterest
+      stage: aware
+      image: "images/photo-1594882645126-14020914d58d-w700.webp"
+      focus: "62% 50%"
+      head: Find your trail fit
+      foot: yourbrand.com
+    - kind: video
+      where: YouTube
+      stage: aware
+      image: "images/photo-1530143311094-34d807799e8f-w1200.webp"
+      focus: "62% 45%"
+      head: 50 trail miles before it ships
+      sub: The Ridgeline trail test
+      time: "0:30"
+    - kind: search
+      where: Google Search
+      stage: convert
+      url: yourbrand.com
+      head: Wide Waterproof Trail Shoes | Broken In on Day One
+      sub: Regular and wide sizes. Free returns. Rated 4.8 by 312 hikers.
+      links: [Fit guide, Wide sizes, New arrivals]
+    - kind: shopping
+      where: Google Shopping
+      stage: convert
+      store: Your Brand
+      products: [[Ridgeline, "$148"], [Ridgeline Mid, "$168"], [Ridgeline Kids, "$78"]]
+    - kind: banner
+      where: Display, 728 x 90
+      stage: consider
+      image: "images/photo-1788204763404-839d16b5e156-w600.webp"
+      focus: "50% 62%"
+      head: The Ridgeline is here
+      cta: Shop now
+    - kind: square
+      where: Display, 300 x 250
+      stage: convert
+      image: "images/photo-1790617616577-706647c2b4b3-w500.webp"
+      focus: "50% 55%"
+      head: Still thinking it over?
+      cta: Back to your cart
+    - kind: email
+      where: Launch email
+      stage: convert
+      image: "images/photo-1711466297363-54530c33189b-w600.webp"
+      focus: "50% 35%"
+      brand: Your Brand
+      head: It's here.
+      cta: Shop the launch
+    - kind: site
+      where: Homepage
+      stage: convert
+      image: "images/photo-1787240663846-598e1033a919-w900.webp"
+      focus: "50% 38%"
+      brand: Your Brand
+      nav: [Shoes, Socks, Guides]
+      head: "New: Ridgeline"
+      cta: Shop now
+
+  # The store builds itself on screen, one piece at a time: the page, the copy written from the
+  # product's data, the buying guide, how search sees it, and the tracking on every link.
+  - type: build
+    id: store-build
+    step: create
+    seconds: 16
+    title: A Shopify store built to sell
+    text: >-
+      Building the store is a major part of what we do. We design it on Shopify, then fill it with
+      pages that sell: product pages written from your own product data, collection pages that tell
+      each line's story, buying guides that answer what buyers search, and titles and details search
+      engines and AI assistants can read. Every link we send traffic to is tagged, so every sale
+      traces back to where it came from.
+    grow: The people who build your store are the people who send it traffic, so it's built around how your customers arrive.
+    proofs:
+    - ["+200%", "website traffic after rebuilding a brand's online store"]
+    art:
+      building: Building
+      # What the status line names as each piece goes in, then where it ends.
+      steps: [The theme, The product page, Copy from your data, The buying guide, The search listing, Tracking on every link]
+      ready: Ready for launch day
+      url: yourbrand.com/products/ridgeline
+      utm: "?utm_source=google&utm_medium=cpc&utm_campaign=ridgeline-launch"
+      utm_label: Every visit tagged with where it came from
+      logo: Your Brand
+      nav: [Shoes, Socks, Guides]
+      crumb: Trail shoes
+      product: Ridgeline Waterproof Trail Shoe
+      rating: "4.8 · 312 reviews"
+      price: "$148"
+      data_label: From your product data
+      specs: [Waterproof membrane, 10.2 oz, 4 mm drop, Wide sizes]
+      bullets:
+      - Stays dry through creek crossings and breathes on the climb.
+      - Light enough for all-day miles at 10.2 oz.
+      - Made in wide, so it fits on day one.
+      sizes: ["9", "10", "11", "12 W"]
+      cta: Add to cart
+      guide: ["Wide or regular?", Find your fit in 30 seconds]
+      more_label: More from the collection
+      more: [[Ridgeline Mid, "$168"], [Trail sock 3-pack, "$36"], [Ridgeline Kids, "$78"]]
+      serp_label: How search and AI see it
+      serp_url: "yourbrand.com › trail-shoes › ridgeline"
+      serp_title: Ridgeline Waterproof Trail Shoe | Wide Sizes | Your Brand
+      serp_text: Waterproof, 10.2 oz and made in wide. Broken in on day one, say 312 hikers.
+      serp_meta: "4.8 (312) · $148 · In stock"
+      annotation: One team builds it and fills it with traffic.
+
+  # One shopper's path, shown as it happens: the search, the ad, the page, the cart left behind, and
+  # the follow-up flow that brings her back.
+  - type: journey
+    id: cart-recovery
+    step: create
+    seconds: 16
+    title: Turn the visit into a sale
+    text: >-
+      Most buyers don't buy on the first visit. We build the whole path: the search ad that matches
+      what they typed, the page that answers it, and the follow-up that brings them back if they
+      leave: a series of emails that answers what's holding them back, and ads that show exactly what
+      they looked at.
+    grow: More of the visitors you already pay for become customers.
+    proofs:
+    - ["42%", "of email sales from abandonment flows"]
+    art:
+      label: One shopper, followed from the search to the order.
+      brand: Your Brand
+      handle: yourbrand
+      # The three screens across the top: [when, what she does]
+      screens: [["Tue 8:14 pm", Searches], ["Tue 8:16 pm", Lands on the page], ["Tue 8:21 pm", Leaves]]
+      query: waterproof trail shoes wide
+      sponsored: Sponsored
+      ad: [yourbrand.com, Wide Waterproof Trail Shoes | Broken In on Day One]
+      other: [rivalbrand.com, Trail Running Shoes | Free Shipping]
+      page: Wide or regular? We'll help you pick.
+      product: [Ridgeline, "$148"]
+      cta: Add to cart
+      left: Tab closed. Cart saved.
+      cart: "1 item · $148"
+      flow_label: The follow-up we built
+      # 11/22/2026: the follow-up is a series, not one email. It starts when the cart is left, ads run
+      # alongside it, and she leaves the flow the moment she buys (`won_after` counts emails from 1),
+      # so the emails after that one are skipped.
+      trigger: ["Tue 8:21 pm", Cart left, Ridgeline · size 11 W]
+      email_brand: Your Brand
+      emails:
+      - when: 1 hour later
+        subject: You left these behind
+        show: cart
+        line: Ridgeline · size 11 W
+        cta: Back to checkout
+      - when: Next morning
+        subject: "Wide or regular? Here's how to pick"
+        show: choice
+        options: [Regular, Wide]
+        line: The 30-second fit guide
+        cta: Find your fit
+      - when: 2 days later
+        subject: "312 hikers can't be wrong"
+        show: reviews
+        line: '"Broken in on day one."'
+        cta: Read the reviews
+      ads: [Instagram and Facebook ads, The exact shoe she looked at, alongside the emails]
+      won: ["Wed 9:07 am", Order placed, "$148"]
+      won_after: 2
+      skipped: Skipped, she already bought
+      handle: yourbrand
+      annotation: Without the follow-up, this sale is gone.
+
+  # Reworked 11/22/2026: a mock of what the client actually gets, a live dashboard and the monthly
+  # report, built from the data map's layers (performance model, keyword engine, change log,
+  # monitors). The months, the rounds in the Iterate play and the campaign all tell one story.
+  # The diagram this play had before (sources into one database) is in
+  # Legacy Versions\2026-11-22_before-execute-rework\undercurrent.yaml.
+  - type: report
+    id: reporting
+    step: report
+    seconds: 16
+    title: A report you can actually use
+    text: >-
+      Every channel's numbers land in one database built for your brand, and you get two views of it:
+      a live dashboard and a monthly report. Both show what you made and what it cost, which channels
+      and searches are working, what needs fixing, and which of our changes moved which number.
+    grow: You always know where your money goes, what it brings back, and what we're doing next.
+    proofs:
+    - ["11x", "ROAS across Amazon, Walmart and Wayfair for a full year"]
+    art:
+      heading: Monthly report
+      brand: Your Brand · October
+      live: Live dashboard
+      # Each: [label, value, before it, after it, decimals, change]
+      kpis:
+      - [Revenue, 184320, "$", "", 0, "+64% on September"]
+      - [Blended ROAS, 6.8, "", "x", 1, "+1.2 on September"]
+      - [Orders, 1246, "", "", 0, "+58%"]
+      - [New customers, 892, "", "", 0, "+61%"]
+      chart_label: Revenue by month
+      # Each: [month, revenue in thousands]. `launch` names the launch month.
+      months: [[Jun, 18], [Jul, 41], [Aug, 68], [Sep, 112], [Oct, 184]]
+      launch: Jul
+      launch_label: Launch
+      since: since launch
+      channels_label: What's working, and what isn't
+      # Each: [channel, its number, bar length from 0 to 1, tag key]
+      channels:
+      - [Google Search, 9.4x, 0.94, work]
+      - [Shopping, 7.1x, 0.71, work]
+      - [Email, 31% of sales, 0.62, work]
+      - [Amazon, 5.6x, 0.56, work]
+      - [Meta, 4.2x, 0.42, ok]
+      - [TikTok, 1.3x, 0.13, fix]
+      tags: [[work, Working], [ok, Steady], [fix, Needs work]]
+      keywords_label: Searches you rank for
+      keywords_cols: [Search, Rank, Change, Sales]
+      # Each: [search, rank, places moved (+ up, - down), sales from it]
+      keywords:
+      - [wide trail running shoes, 1, 8, 212]
+      - [waterproof trail shoes, 3, 5, 164]
+      - [trail shoes for wide feet, 2, 11, 98]
+      - [ridgeline trail shoe, 1, 0, 87]
+      - [best hiking shoes, 14, -2, 9]
+      moves_label: What moved it, and what's next
+      # Each: [when, what we changed, what it did]
+      moves:
+      - [Oct 3, Fit guide added to every product page, Conversion +18%]
+      - [Oct 12, Budget moved from Meta to Shopping, "ROAS 5.1x to 7.1x"]
+      - [Next, Rebuild the TikTok ads from the posts that sold, ""]
+      watch: "Watch: size 11 W has 9 days of stock left"
+
+  # Reworked 11/22/2026: the accounts connect on screen one after another, data starts flowing along
+  # each line into one stream, and the stream shows what's coming in.
+  - type: stream
+    step: integrate
+    seconds: 14
+    title: Every channel, connected into one stream
+    text: >-
+      We securely connect your store, ad accounts, social profiles, marketplaces, email and analytics.
+      From then on, everything flows into one stream of data, so what one channel learns, every channel uses.
+    grow: Your channels stop working alone. Every decision and every launch runs on the whole picture.
+    proofs:
+    - ["15+", "sales channels managed"]
+    art:
+      hub: Your data stream
+      hub_sub: One source of information
+      connecting: Connecting
+      connected: Connected
+      # The accounts. The first five sit left of the stream, the rest right; they connect in turn,
+      # alternating sides.
+      nodes: [Shopify store, Google Ads, Analytics, Search Console, Email, Meta, Instagram, TikTok, Pinterest, Amazon]
+      tally: 18420
+      tally_label: events today
+      # What flows in, one line at a time: [kind, detail]
+      feed:
+      - [Order, "$148 · Ridgeline trail shoe"]
+      - [Ad click, "Google · waterproof trail shoes"]
+      - [Review, "5 stars · broken in on day one"]
+      - [Stock, "Size 11 wide · 14 left"]
+      - [Post, "Reel · 2,310 views"]
+      - [Email, Cart reminder opened]
+      - [Order, "$36 · Trail sock 3-pack"]
+      - [Ad sale, "Amazon · Sponsored product"]
+      total: 10 of 10 connected
+      annotation: Access you grant, and can remove any time.
+
+  # Reworked 11/22/2026 after the Barrington launch plan's shape: build weeks, then a launch day where
+  # everything built ahead (and the paid campaigns, built and paused) switches on at once, then weeks
+  # of proof. Items drop onto the calendar one at a time; the launch column lands last and lights up.
+  - type: launch
+    step: strategize
+    seconds: 14
+    title: One launch plan for every channel
+    text: >-
+      A launch shouldn't be a scramble. We build every piece ahead of time: the tracking, the product
+      feed, the email flows, the guides, and the ads, built and ready to go. On launch day every channel
+      switches on and the weeks after keep the proof coming.
+    grow: A multi-phased launch plan and the content for the future.
+    art:
+      heading: Launch plan
+      brand: Ridgeline trail shoe launch
+      counting: pieces scheduled
+      columns: [Wk -3, Wk -2, Wk -1, Launch, Wk +1, Wk +2, Wk +3]
+      # Each phase: [name, how many columns it spans].
+      phases: [[Build, 3], [Launch day, 1], [Proof, 3]]
+      # The launch column, counted from 0. Its items land together, last, and light up.
+      launch: 3
+      switch: Every channel planned and ready
+      lanes: [Site, Email, Social, Short video, Paid search, Paid social]
+      # The legend: [key, name]. An item with the key `paused` is built and waiting.
+      goals: [[aware, Awareness], [consider, Consideration], [convert, Conversion]]
+      # Each item: [lane, column, what runs, goal], lanes and columns counted from 0, in the order
+      # they're added.
+      items:
+      - [0, 0, Tracking and feed, convert]
+      - [2, 0, Brand intro posts, aware]
+      - [1, 0, Welcome flow built, convert]
+      - [0, 1, Fit guide live, consider]
+      - [2, 1, Creator giveaway, aware]
+      - [3, 1, Behind the build, aware]
+      - [1, 2, Launch date teaser, aware]
+      - [2, 2, Countdown posts, aware]
+      - [4, 2, Built and paused, paused]
+      - [5, 2, Built and paused, paused]
+      - [1, 4, 48-hour follow-up, convert]
+      - [2, 4, "Unboxing, first hike", consider]
+      - [5, 4, Customer-video ads, consider]
+      - [3, 5, Trail test, consider]
+      - [0, 5, Reviews on pages, convert]
+      - [1, 6, Review request, consider]
+      - [4, 6, Competitor searches, convert]
+      - [5, 6, Budget to winners, convert]
+      - [0, 3, Homepage and offer, convert]
+      - [1, 3, Launch email, convert]
+      - [2, 3, Reveal and launch post, aware]
+      - [3, 3, "Reels, TikTok, Shorts", aware]
+      - [4, 3, Search and Shopping on, convert]
+      - [5, 3, Prospecting on, aware]
+      annotation: Built ahead, switched on together.
+
+  # Slide 11, chosen 11/22/2026 from the four ideas on iterate-ideas.html: the ratchet. Every round
+  # tests a few changes; what wins stays and becomes the new floor, what loses is cut, beside one-off
+  # campaigns that fall back to where they started. The growth spiral it replaced is in
+  # Legacy Versions/2026-11-22_before-ratchet/undercurrent.yaml.
+  - type: ratchet
+    id: next-round
+    step: iterate
+    seconds: 14
+    title: Every win becomes the new floor
+    text: >-
+      Every round we test a few changes against what's running now. What works stays and becomes the
+      new starting point. What doesn't gets phased out, before it costs much. Results only move one way,
+      because nothing we've proven gets thrown away.
+    grow: Your growth stacks up month after month instead of starting over with every new campaign.
+    art:
+      tests_label: Tested this quarter
+      testing: Testing
+      kept: Kept
+      cut: Cut
+      # Each: [what we tried, what it did, kept (true) or cut (false)], in the order they finish.
+      tests:
+      - [Reviews in the first cart email, Clicks +12%, true]
+      - [Free-shipping banner, No lift, false]
+      - [Budget moved to Shopping, "ROAS 5.1x to 7.1x", true]
+      - ["TikTok hook: price first", Clicks -9%, false]
+      - [A fit guide on every product page, Conversion +18%, true]
+      chart_label: Monthly revenue
+      with_label: Iterating, where every win becomes the new floor
+      without_label: One-off campaigns, back to where they started
+      months: [Jun, Jul, Aug, Sep, Oct]
+      # Revenue in thousands, month by month: with iterating, and with one-off campaigns.
+      with: [18, 41, 68, 112, 184]
+      without: [18, 41, 24, 44, 26]
+      # What earned each month's step. Months after the first two land as their test is kept.
+      wins: ["", Launch, Reviews in the cart email, Budget to Shopping, A fit guide on every page]
+
+results:
+  id: results
+  marker: Results
+  lead:
+    figure: +223%
+    label: Walmart ad sales over the holiday season, year over year
+    who: Game-table and outdoor-games brand
+  rows:
+  - ["11x", "ROAS across Amazon, Walmart and Wayfair for a full year", "Multi-brand sporting goods company"]
+  - ["10:1", "return on Google Ads in a store's first 12 months", "Medical and veterinary store"]
+  - ["800%", "more effective Google Ads on 40% less spend", "Luxury jeweler"]
+  - ["2x+", "year-over-year sales for a flagship collection on Wayfair", "Premium billiards brand"]
+  - ["11%", "of total company revenue from a channel opened in under a year", "Medical and veterinary supplier"]
+  - ["+30%", "average monthly sales within three months", "Arcade-game brand"]
+  - ["2.2M", "pickleballs kept out of landfills", "Pickleball brand"]
+  note: Client names are kept confidential.
+
+operate:
+  id: operate
+  marker: How we operate
+  title: We make the change. Then we show what it did.
+  intro: >-
+    Most agencies send a report and a list of suggestions. We run one connected system for each
+    client. It reads the numbers, we make the changes, and it records what each change did.
+  ways:
+  - ["One team, four jobs", "Paid media and marketplaces, Shopify stores, systems and automation, brand and content. One team does all four, so nothing falls between agencies."]
+  - ["A database of your own", "Every client gets their own database, tailored to their needs. Every report is built from that one source of truth."]
+  - ["We act on what we find", "The system that reads your numbers also carries the changes back out: bids, budgets and keywords, marketplace listings, store pages, posts and emails."]
+  - ["Every change is logged", "Each change we make is recorded with its date. When the next numbers come in, your monthly report shows which change moved which number."]
+  - ["Checked every day", "A retailer selling under your minimum price, ads running on an item that's out of stock, a budget spending too fast, a ranking that dropped. You hear about it that day, not in a weekly report."]
+  # A made-up month of changes, each with the result it produced.
+  log:
+    heading: Change log
+    brand: Northline Outdoor
+    period: November
+    cols: [Date, What we changed, What moved]
+    rows:
+    - ["Nov 3", "Moved $40 a day from brand searches to category searches", "+18% new customers"]
+    - ["Nov 6", "Rewrote the titles on 12 marketplace listings", "5 more page-one searches"]
+    - ["Nov 10", "Paused ads on 3 items that sold out", "$310 not wasted"]
+    - ["Nov 14", "Added a sizing guide to the best-selling collection", "+9% added to cart"]
+    - ["Nov 18", "Sent the cart reminder an hour sooner", "+11 orders"]
+    annotation: Your monthly report is built from this.
+
+# Questions people ask, shown always open just before About. The same list also builds the FAQ data
+# that search engines and AI answers read, so the page and that data can never disagree.
+faq:
+  id: faq
+  title: Questions people ask us
+  items:
+  - q: "What does HyporDigital do?"
+    a: >-
+      HyporDigital is an ecommerce marketing agency. We build Shopify stores and run the marketing
+      around them: Google Ads, Amazon and Walmart advertising, social media content, email, and the
+      reporting that ties it together.
+  - q: "Do you build Shopify websites?"
+    a: >-
+      Yes. Store builds are a core part of our work. A build includes the store design and theme,
+      collection and series pages, buying guides, product details, search titles and descriptions,
+      the welcome, cart and post-purchase emails, analytics and ad tracking, and a launch offer.
+  - q: "Which advertising platforms do you manage?"
+    a: >-
+      Google Ads, Performance Max and YouTube; Meta, TikTok, Pinterest and Reddit; and retail media
+      on Amazon, Walmart, Wayfair and Home Depot.
+  # Added 11/20/2026 (second pass). Like every item here, it also goes into the FAQ data.
+  - q: "Do you optimize product listings for SEO and AI search?"
+    a: >-
+      Yes. We rewrite product titles, descriptions and specs around the keywords buyers search, in
+      your brand's voice, and structure the product data so search engines and AI shopping assistants
+      can read it. We do the same for marketplace listings.
+  - q: "What is in the free brand audit?"
+    a: >-
+      A graded report on 11 areas of how your brand shows up online: search demand, Google ranking,
+      marketplace ranking, website SEO, page speed, site quality, reviews, ad reach, checkout and
+      trust, AI search visibility and brand consistency. Each grade sits next to the brands you
+      compete with, and the report ends with what's working, what needs help and where we'd start.
+      It uses public data, so there's nothing to install and we never ask for logins.
+  - q: "How is HyporDigital different from other ecommerce agencies?"
+    a: >-
+      One team builds the store, runs the ads, makes the content and owns the numbers, so nothing
+      falls between agencies. We keep a dated record of every change we make, and your monthly
+      report shows which change moved which number.
+  - q: "Can you help a brand that sells through retailers open its own online store?"
+    a: >-
+      Yes. We design launch offers that protect the pricing your retail partners rely on, and we
+      check live prices at 12 retailers against your minimum advertised price.
+  - q: "Who do you work with?"
+    a: >-
+      Brands that sell online in the US: manufacturers, retailers and distributors, from a first
+      direct store to a catalog on several marketplaces.
+
+about:
+  id: about
+  lead: One partner, accountable for the whole picture.
+  copy:
+  - >-
+    HyporDigital is led by Charles Sadler, a former Chief Operating Officer and marketing director with
+    more than 10 years running ecommerce, paid media and marketplaces for manufacturers, retailers and
+    distributors. That operating background is why every recommendation ties back to revenue and margin.
+  - >-
+    Every engagement runs the same way. We research your brand from the outside, write a focused plan,
+    build and run it, then measure it against revenue and move budget to what works.
+  # The hero's lava idea, carried once more near the end. Keep it to this one sentence.
+  - >-
+    The film at the top of this page is lava meeting the ocean, which is how new land is made. A brand
+    grows the same way, at the point where its store, its ads, its content and its numbers meet.
+  facts:
+  - ["9", "brands grown"]
+  - ["15+", "sales channels managed"]
+  - ["90K+", "products in the largest catalog"]
+  industries_lead: "Industries Serviced and Growing:"
+  industries: [medical supply, veterinary, B2B wholesale, luxury billiards, arcade games, pickleball,
+               outdoor games, sporting goods, luxury jewelry, luxury watches, outdoor media, online gaming,
+               outdoor survival, dental, sports teams]
+
+footer:
+  # 11/22/2026: the form lives here now, on the footer's own picture, and it starts a conversation
+  # rather than an automatic report. The separate "Send us a name" section it replaced (and its
+  # licensed photo, images/lava-ocean-entry.jpg) is in Legacy Versions\2026-11-22_before-footer-form\.
+  # The nav and hero buttons point at `id`.
+  id: talk
+  title: Tell us what you're trying to grow
+  intro: >-
+    Start with a conversation. Tell us about your brand and what you want more of, whether that's
+    sales, a new channel or a launch. Before we talk, we run your brand analysis, so the first call is
+    about your numbers, not a pitch.
+  form:
+    name_label: Your name
+    name_hint: Jordan Lee
+    email_label: Email
+    email_hint: you@yourbrand.com
+    brand_label: Brand or website
+    brand_hint: yourbrand.com
+    grow_label: What are you trying to grow?
+    grow_hint: More online sales, a store of our own, a product launch...
+    button: Start the conversation
+    fine: >-
+      A person reads every message and writes back within one business day. See our
+      <a href="privacy.html">privacy policy</a>.
+    # Shown when the relay doesn't confirm the message.
+    error: >-
+      That didn't go through. Email <a href="mailto:service@hypordigital.com">service@hypordigital.com</a>
+      and we'll pick it up from there.
+    success_title: Thanks, it's on its way
+    success: We'll read it and write back within one business day.
+    # Where the form posts: the web-app URL of form-relay.gs (work\website\form-relay\).
+    # Blank opens the visitor's email app with the message filled in instead.
+    endpoint: "https://script.google.com/macros/s/AKfycbx8cKqnY4fkxdsPoGFdNYFQ-nJ0f5gwGwrh-bByQNrvaX-jLsCAiKkpyzKeBac00elp/exec"
+    # Sent to Analytics on a confirmed message, with lead_source, so this form can be told apart later.
+    analytics_event: generate_lead
+    lead_source: Conversation form
+    # Google Ads conversion to fire on a confirmed message, as AW-ID/label. Blank fires none.
+    ads_conversion: ""
+  email: service@hypordigital.com
+  links:
+  - [LinkedIn, "https://www.linkedin.com/in/charles-sadler"]
+  # Keep Privacy and Terms: Google's brand verification and homepage rules check for both. The two app
+  # pages are linked from Google's, Meta's, Pinterest's and TikTok's app settings.
+  - [Privacy, privacy.html]
+  - [Terms, terms.html]
+  - [Keyword Research app, keyword-research.html]
+  - [Social app, social.html]
+  word1: Hypor
+  word2: Digital
+  # Color of the big name at the bottom: orange or white. Delete the line to fill it with the texture photo.
+  word_color: orange
+  # Footer photo: a still from the footer video, shown while the video loads.
+  # The Unsplash photo used before:
+  # photo: "https://images.unsplash.com/photo-1475598322381-f1b499717dda?w=2400&q=75&auto=format&fit=crop"
+  photo: images/lava-ocean-entry-video-still.jpg
+  # Footer video: licensed, Adobe Stock 215143413, resized with the ends crossfaded so it loops.
+  # Delete the video line to go back to the photo alone.
+  video: video/lava-ocean-entry-loop.mp4
+  photo_alt: Two streams of lava pouring off dark rock into the ocean, wrapped in blue-grey steam
+  texture: "https://images.unsplash.com/photo-1569622332090-9ed0fcc3bf35?w=2000&q=75&auto=format&fit=crop"
+  legal: HyporDigital LLC. Chicagoland, serving the US.

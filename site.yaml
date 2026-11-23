@@ -1,10 +1,12 @@
-# Site-wide settings for hypordigital.com: the header, the footer and the
-# business details search engines read. Every page uses these.
+# Site-wide settings for hypordigital.com: the business details search engines read and the tags
+# every page loads. The top bar and the footer come from index.yaml (`nav:` and `footer:`), so every
+# page shares the homepage's own.
 #
-# Edit anything here or in a page's YAML (index.yaml, privacy.yaml,
+# Edit anything here or in a page's YAML (index.yaml, privacy.yaml, terms.yaml, social.yaml,
 # keyword-research.yaml, google-access.yaml), then rebuild every page with:
 #   python build_site.py
-# Text fields can hold simple HTML such as <strong> and <a href="...">.
+# Text fields in the other pages' YAML can hold simple HTML such as <strong> and <a href="...">.
+# The old site's header and footer settings are kept with the old site in work\website\site-themes\HyporPlum\.
 
 name: HyporDigital
 url: https://hypordigital.com
@@ -20,6 +22,8 @@ logo: logo.png
 icon: icon.svg
 wordmark: [Hypor, Digital]
 og_image: og.png
+# The browser bar color on phones: the page's own background.
+theme_color: "#080b0d"
 
 # Google tag (Google Ads) loaded on every page. Delete the line to remove the tag.
 # If you remove it, also update the "Cookies and advertising" part of privacy.yaml.
@@ -29,49 +33,13 @@ google_tag: AW-18548236863
 # Tags added inside Tag Manager may also need the privacy policy updated.
 google_tag_manager: GTM-P4Q24P4C
 
-header:
-  nav:
-  - [Services, index.html#services]
-  - [Work, index.html#work]
-  - [Free analysis, index.html#analysis]
-  - [Systems, index.html#systems]
-  - [About, index.html#about]
-  cta: [Start a project, "mailto:service@hypordigital.com?subject=New%20project"]
-
-footer:
-  blurb: >-
-    An ecommerce growth agency for brands that sell online. Paid media,
-    marketplaces, websites and the systems that connect them.
-  line: © 2026 HyporDigital · Lake Bluff, Illinois · Serving brands across the US
-  # Keep the Privacy policy link: Google's brand verification checks for it.
-  # Keep the Terms of service link too: Google's homepage rules ask for links to both.
-  columns:
-  - title: Services
-    links:
-    - [Paid media & marketplaces, index.html#services]
-    - [Websites & ecommerce, index.html#services]
-    - [Systems & automation, index.html#systems]
-    - [Brand & content, index.html#services]
-  - title: Company
-    links:
-    - [Our work, index.html#work]
-    - [How we work, index.html#process]
-    - [About, index.html#about]
-    - [Contact, index.html#contact]
-  - title: More
-    links:
-    - [Privacy policy, privacy.html]
-    - [Terms of service, terms.html]
-    - [Keyword Research app, keyword-research.html]
-    - [Social app, social.html]
-    - [LinkedIn, https://www.linkedin.com/in/charles-sadler]
-
 # What the business is, for search engines (schema.org ProfessionalService).
 services_offered:
 - Google Ads management
 - Amazon and marketplace advertising
 - Paid social advertising
-- Shopify and WooCommerce website builds
+- Shopify website builds
+- Ecommerce email marketing
 - Conversion rate optimization
 - Ecommerce growth consulting
 - Marketing analytics and automation

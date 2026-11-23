@@ -1,18 +1,22 @@
-"""Build hypordigital.com's pages from their YAML files.
+r"""Build hypordigital.com's pages from their YAML files.
 
     python build_site.py
 
-The YAML files are the source. site.yaml holds what every page shares (header,
-footer, business details) and each other .yaml holds one page. This script
-only reads them; it never writes a YAML, so your edits always win.
+The YAML files are the source, and this script never writes one, so your edits always win:
+- index.yaml is the homepage (the "Undercurrent" design, live since 11/22/2026). Its `nav:` and `footer:`
+  are also the top bar and footer of every other page. home.py draws its sections.
+- site.yaml holds the business details search engines read and the Google tags every page loads.
+- privacy.yaml, terms.yaml, social.yaml, keyword-research.yaml and google-access.yaml are one page each.
 
-Every page comes out self-contained (site.css is inlined). A page that changes
-is moved to Legacy Versions/<stamp>/ before the new one is written. The script
-also writes sitemap.xml and robots.txt.
+site.css (the look) and site.js (the motion, the stage and the form) are inlined into every page; docs.css
+is added on the pages other than the homepage. The fonts are served from fonts/ beside this file. A page
+that changes is moved to Legacy Versions/<stamp>/ before the new one is written. The script also writes
+sitemap.xml and robots.txt.
 
-Icons: any `icon:` in a YAML names one of the ICONS below (ads, web, systems,
-brand, data, link, box, price, mail, ai, table, joystick, ball, store, gem,
-medical, cart, camera, chart, search).
+The old site (the HyporPlum look) is kept whole in work\website\site-themes\HyporPlum\ and as the Git tag
+`hyporplum` in the website repo.
+
+Icons: an `icon:` in google-access.yaml names one of the ICONS below.
 """
 
 from __future__ import annotations
@@ -27,11 +31,21 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import home  # noqa: E402
+
 LEGACY = "Legacy Versions"
 STAMP = datetime.now().strftime("%Y-%m-%d_%H%M")
 
-FONTS = ('<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>'
-         '<link rel="preload" href="fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>')
+# Self-hosted fonts (OFL, latin subsets, variable weight; the licenses are beside them in fonts/). The two
+# the first screen needs are preloaded.
+FONT_FACES = """@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:500 900;font-display:swap;src:url(fonts/big-shoulders-display-latin.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/hanken-grotesk-latin.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/newsreader-latin.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:400 600;font-display:swap;src:url(fonts/newsreader-italic-latin.woff2) format('woff2')}
+"""
+FONTS = ('<link rel="preload" href="fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>'
+         '<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>')
 
 # 24x24 line icons, drawn with stroke="currentColor".
 ICONS = {
@@ -116,271 +130,6 @@ def band_head(b, center=False) -> str:
     cls = "band-head center" if center else "band-head"
     return (f'<div class="{cls}"><p class="kicker">{b["kicker"]}</p>'
             f'<h2>{b["title"]}</h2>{intro}</div>')
-
-
-def stat_tiles(results) -> str:
-    tiles = "".join(f'<div class="tile"><span class="v">{escape(str(v))}</span><span class="k">{k}</span></div>'
-                    for v, k in results)
-    return f'<div class="tiles">{tiles}</div>'
-
-
-# ------------------------------------------------------------------ blocks
-def hero(b, site):
-    aside = ""
-    if b.get("aside"):
-        ab = b["aside"]
-        if ab.get("stats"):
-            rows = "".join(f'<li><span class="v">{escape(str(v))}</span><span class="k">{k}</span></li>'
-                           for v, k in ab["stats"])
-            aside = (f'<aside class="hero-card"><p class="label"><span class="dot"></span>{ab["label"]}</p>'
-                     f'<ul>{rows}</ul>'
-                     + (f'<p class="foot-note">{ab["note"]}</p>' if ab.get("note") else "")
-                     + '</aside>')
-        else:
-            rows = "".join(f'<li>{x}</li>' for x in ab["items"])
-            aside = f'<aside class="hero-card"><p class="label">{ab["label"]}</p><ul class="plain">{rows}</ul></aside>'
-    return (f'<section class="hero">'
-            f'<div class="wrap hero-grid"><div class="hero-copy">'
-            f'<p class="kicker">{b["kicker"]}</p><h1>{b["title"]}</h1>'
-            f'<p class="sub">{b["sub"]}</p>{buttons(b.get("actions"))}'
-            f'<p class="meta">{b.get("meta", "")}</p></div>'
-            + (f'<div class="hero-stack">{aside}</div>' if aside else "")   # layered cards behind it, in 3D
-            + '</div></section>')
-
-
-def logos(b, site):
-    """The strip of industries: one line that scrolls sideways on a loop. The list is printed twice so the loop
-    is seamless; the copy is hidden from screen readers. Without motion it is one wrapped list."""
-    names = "".join(f"<li>{escape(n)}</li>" for n in b["names"])
-    return (f'<section class="marquee" aria-label="{a(b["label"])}">'
-            f'<p class="label wrap">{b["label"]}</p><div class="track"><div class="lane">'
-            f'<ul>{names}</ul><ul aria-hidden="true">{names}</ul></div></div></section>')
-
-
-def figures(b, site):
-    items = b["items"] if isinstance(b, dict) else b
-    cells = "".join(f'<div class="figure"><div class="v">{escape(str(v))}</div>'
-                    f'<div class="k">{k}</div></div>' for v, k in items)
-    title = ""
-    if isinstance(b, dict) and b.get("title"):
-        title = (f'<div class="panel-head"><p class="kicker">{b.get("kicker", "")}</p>'
-                 f'<h2>{b["title"]}</h2>'
-                 + (f'<p class="intro">{b["intro"]}</p>' if b.get("intro") else "") + '</div>')
-    return (f'<section class="panel-wrap" aria-label="Results at a glance"><div class="wrap">'
-            f'<div class="panel light">{title}<div class="figures">{cells}</div></div></div></section>')
-
-
-def services(b, site):
-    items = "".join(
-        f'<article class="service"><div class="badge">{icon(s.get("icon"))}</div><h3>{s["title"]}</h3>'
-        f'<p>{s["text"]}</p><ul class="tags">'
-        + "".join(f"<li>{escape(t)}</li>" for t in s.get("tags", []))
-        + "</ul></article>"
-        for s in b["items"])
-    return (f'<section class="band"{head_of(b)}><div class="wrap">{band_head(b)}'
-            f'<div class="services">{items}</div></div></section>')
-
-
-def work(b, site):
-    cards = []
-    for i, c in enumerate(b["items"]):
-        tags = "".join(f"<li>{escape(t)}</li>" for t in c.get("tags", []))
-        results = c.get("results") or ([c["result"]] if c.get("result") else [])
-        tone = c.get("tone", ["ember", "violet", "cyan", "pink"][i % 4])
-        # image: an optional screenshot for the cover (a path in the site folder); without one, the colour block
-        # and its icon stand in
-        cover = (f'<img class="cover-img" src="{a(c["image"])}" alt="{a(c.get("image_alt", ""))}" loading="lazy">'
-                 if c.get("image") else icon(c.get("icon"), "cover-ico"))
-        cards.append(
-            f'<article class="work-card tone-{a(tone)}">'
-            f'<div class="cover">{cover}'
-            f'<span class="pill">{c["category"]}</span></div>'
-            f'<div class="body"><p class="who">{escape(c["brand"])}</p>'
-            f'<h3>{c["headline"]}</h3><p>{c["text"]}</p>'
-            + (stat_tiles(results) if results else "")
-            + f'<ul class="tags">{tags}</ul></div></article>')
-    note = f'<p class="note">{b["note"]}</p>' if b.get("note") else ""
-    return (f'<section class="band"{head_of(b)}><div class="wrap">{band_head(b)}'
-            f'<div class="work">{"".join(cards)}</div>{note}</div></section>')
-
-
-def diagram(d) -> str:
-    """Sources on the left feed one hub; the hub feeds outputs on the right.
-    Drawn as SVG for wide screens, with a stacked HTML version for phones."""
-    W, H = 640, 400
-    src, out = d["sources"], d["outputs"]
-
-    def ys(n):
-        step = H / (n + 1)
-        return [round(step * (i + 1)) for i in range(n)]
-
-    cx, cy, r = W / 2, H / 2, 62
-    parts = []
-    for y in ys(len(src)):
-        parts.append(f'<path class="flow" d="M150 {y} C 230 {y}, 220 {cy}, {cx - r} {cy}"/>')
-    for y in ys(len(out)):
-        parts.append(f'<path class="flow out" d="M{cx + r} {cy} C 420 {cy}, 410 {y}, 490 {y}"/>')
-    for y, label in zip(ys(len(src)), src):
-        parts.append(f'<g class="node"><rect x="10" y="{y - 17}" width="140" height="34" rx="17"/>'
-                     f'<text x="80" y="{y + 5}">{escape(label)}</text></g>')
-    for y, label in zip(ys(len(out)), out):
-        parts.append(f'<g class="node outn"><rect x="490" y="{y - 17}" width="140" height="34" rx="17"/>'
-                     f'<text x="560" y="{y + 5}">{escape(label)}</text></g>')
-    hub_lines = d["hub"].split("\n") if "\n" in d["hub"] else [d["hub"]]
-    hub_text = "".join(f'<tspan x="{cx}" dy="{0 if i == 0 else 18}">{escape(t)}</tspan>'
-                       for i, t in enumerate(hub_lines))
-    first_dy = -9 * (len(hub_lines) - 1)
-    parts.append(f'<circle class="hub-ring" cx="{cx}" cy="{cy}" r="{r + 14}"/>'
-                 f'<circle class="hub" cx="{cx}" cy="{cy}" r="{r}"/>'
-                 f'<text class="hub-t" x="{cx}" y="{cy + 5 + first_dy}">{hub_text}</text>')
-    svg = (f'<svg class="diagram-svg" viewBox="0 0 {W} {H}" role="img" '
-           f'aria-label="{a(d.get("label", "How the systems connect"))}">'
-           f'{"".join(parts)}</svg>')
-    chips = lambda xs: "".join(f"<li>{escape(x)}</li>" for x in xs)
-    stacked = (f'<div class="diagram-stack" aria-hidden="true"><ul>{chips(src)}</ul>'
-               f'<div class="hub-chip">{escape(" ".join(hub_lines))}</div><ul class="outs">{chips(out)}</ul></div>')
-    return f'<div class="diagram">{svg}{stacked}</div>'
-
-
-def systems(b, site):
-    items = "".join(
-        f'<article class="system">{icon(s.get("icon"))}<div><h3>{s["title"]}</h3><p>{s["text"]}</p>'
-        + (f'<p class="eg">{s["example"]}</p>' if s.get("example") else "")
-        + "</div></article>"
-        for s in b["items"])
-    feature = ""
-    if b.get("diagram"):
-        points = "".join(f"<li>{p}</li>" for p in b.get("points", []))
-        feature = (f'<div class="platform"><div class="platform-copy"><p class="kicker">{b["kicker"]}</p>'
-                   f'<h2>{b["title"]}</h2><p class="intro">{b.get("intro", "")}</p>'
-                   f'<ul class="checks">{points}</ul></div>{diagram(b["diagram"])}</div>')
-        head = ""
-    else:
-        head = band_head(b)
-    return (f'<section class="band systems-band"{head_of(b)}><div class="wrap">{head}{feature}'
-            f'<div class="systems">{items}</div></div></section>')
-
-
-def cases(b, site):
-    items = "".join(
-        f'<article class="case"><div class="who">{c["who"]}<span>{c.get("detail", "")}</span></div>'
-        f'<div><h3>{c["title"]}</h3><ul>'
-        + "".join(f"<li>{p}</li>" for p in c["points"])
-        + "</ul></div></article>"
-        for c in b["items"])
-    note = f'<p class="note">{b["note"]}</p>' if b.get("note") else ""
-    return (f'<section class="band"{head_of(b)}><div class="wrap">{band_head(b)}'
-            f'<div class="cases">{items}</div>{note}</div></section>')
-
-
-def steps(b, site):
-    items = "".join(
-        f'<li class="step"><span class="n">{i}</span><h3>{s["title"]}</h3><p>{s["text"]}</p></li>'
-        for i, s in enumerate(b["items"], 1))
-    note = f'<p class="note">{b["note"]}</p>' if b.get("note") else ""
-    return (f'<section class="panel-wrap"{head_of(b)}><div class="wrap"><div class="panel light">'
-            f'{band_head(b)}<ol class="steps">{items}</ol>{note}</div></div></section>')
-
-
-def about(b, site):
-    copy = "".join(f"<p>{p}</p>" for p in b["copy"])
-    facts = "".join(f'<li><span class="v">{escape(str(v))}</span><span class="k">{escape(k)}</span></li>'
-                    for k, v in b.get("facts", []))
-    return (f'<section class="band"{head_of(b)}><div class="wrap about">'
-            f'<div><p class="kicker">{b["kicker"]}</p><h2>{b["title"]}</h2><div class="copy">{copy}</div></div>'
-            f'<ul class="facts">{facts}</ul></div></section>')
-
-
-GRADE_TONE = {"A": "a", "B": "b", "C": "c", "D": "d"}
-
-LEAD_JS = """<script>
-document.querySelectorAll('form.lead-form').forEach(function (f) {
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (f.elements.company && f.elements.company.value) return;
-    var d = Object.fromEntries(new FormData(f)), btn = f.querySelector('button');
-    function show(state) {
-      f.querySelectorAll('.ok b').forEach(function (b) { b.textContent = d.brand; });
-      f.classList.remove('failed'); f.classList.add(state);
-    }
-    /* No relay: hand the request to the visitor's email app. Nothing has been sent yet, so the page says so and
-       no conversion fires. */
-    if (!f.dataset.endpoint) {
-      location.href = 'mailto:' + f.dataset.to + '?subject=' + encodeURIComponent('Brand analysis request: ' + d.brand)
-        + '&body=' + encodeURIComponent('Brand: ' + d.brand + '\\nWebsite: ' + (d.website || '-') + '\\nEmail: ' + d.email);
-      show('mailed'); return;
-    }
-    /* The relay (form-relay.gs, a Google Apps Script web app) answers {"ok":true} only once the request is stored
-       and mailed; anything else is a failure. URL-encoded and without custom headers, so no CORS preflight. */
-    btn.disabled = true;
-    fetch(f.dataset.endpoint, {method: 'POST', body: new URLSearchParams(new FormData(f))})
-      .then(function (r) { if (!r.ok) throw r; return r.json(); })
-      .then(function (j) {
-        if (!j || !j.ok) throw j;
-        show('sent');
-        /* Analytics drops its automatic form_submit here, because the submit above is canceled. So the lead is
-           reported by hand, and only now that the relay has confirmed it. No brand or email goes with it. */
-        if (window.gtag && f.dataset.event) gtag('event', f.dataset.event, {lead_source: f.dataset.source || undefined});
-        if (window.gtag && f.dataset.conversion) gtag('event', 'conversion', {send_to: f.dataset.conversion});
-      })
-      .catch(function () { f.classList.add('failed'); btn.disabled = false; });
-  });
-});
-</script>"""
-
-
-def analysis(b, site):
-    """The brand-analysis offer: what's in it, a sample scorecard, and the request form."""
-    gets = "".join(
-        f'<li>{icon(g.get("icon"))}<div><h3>{g["title"]}</h3><p>{g["text"]}</p></div></li>'
-        for g in b["gets"])
-    s = b["sample"]
-    rows = "".join(
-        f'<li><span>{escape(area)}</span><span class="grade g-{GRADE_TONE.get(str(g)[0], "d")}">{escape(str(g))}</span></li>'
-        for area, g in s["areas"])
-    sample = (f'<aside class="scorecard" aria-label="{a(s["label"])}">'
-              f'<div class="sc-head"><p class="label">{s["label"]}</p>'
-              f'<div class="sc-brand"><span>{escape(s["brand"])}</span>'
-              f'<span class="overall"><small>Overall</small>{escape(str(s["overall"]))}</span></div></div>'
-              f'<ul class="sc-rows">{rows}</ul>'
-              f'<div class="sc-first"><p class="label">{s["first_label"]}</p><ol>'
-              + "".join(f"<li>{p}</li>" for p in s["first"])
-              + f'</ol></div><p class="sc-note">{s["note"]}</p></aside>')
-    steps_html = "".join(f'<li><span class="n">{i}</span><div><h3>{st["title"]}</h3><p>{st["text"]}</p></div></li>'
-                         for i, st in enumerate(b["steps"], 1))
-    fm = b["form"]
-    hidden = "".join(f'<input type="hidden" name="{a(k)}" value="{a(v)}">'
-                     for k, v in (fm.get("hidden") or {}).items())
-    form = (f'<form class="lead-form" data-endpoint="{a(fm.get("endpoint", ""))}" data-to="{a(site["email"])}"'
-            f' data-conversion="{a(fm.get("ads_conversion", ""))}"'
-            f' data-event="{a(fm.get("analytics_event", ""))}" data-source="{a(fm.get("lead_source", ""))}">'
-            f'<h3>{fm["title"]}</h3><p class="lede">{fm["text"]}</p>{hidden}'
-            f'<label>{fm["brand_label"]}<input name="brand" required autocomplete="organization" '
-            f'placeholder="{a(fm["brand_hint"])}"></label>'
-            f'<label>{fm["email_label"]}<input name="email" type="email" required autocomplete="email" '
-            f'placeholder="{a(fm["email_hint"])}"></label>'
-            f'<label>{fm["site_label"]} <span class="opt">{fm["site_optional"]}</span>'
-            f'<input name="website" type="text" inputmode="url" autocomplete="url" placeholder="{a(fm["site_hint"])}"></label>'
-            f'<label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>'
-            f'<button class="btn primary" type="submit">{fm["button"]}<span class="arrow" aria-hidden="true">→</span></button>'
-            f'<p class="fine">{fm["fine"]}</p>'
-            f'<p class="err" role="alert">{fm["error"]}</p>'
-            f'<div class="ok is-sent" role="status"><span class="tick" aria-hidden="true"></span>'
-            f'<h3>{fm["success_title"]}</h3><p>{fm["success"]}</p></div>'
-            f'<div class="ok is-mailed" role="status"><h3>{fm.get("mail_title", "One more step")}</h3>'
-            f'<p>{fm.get("mail_text", "Your email app should open with the request ready to send.")}</p></div></form>')
-    return (f'<section class="band analysis-band"{head_of(b)}><div class="wrap">{band_head(b)}'
-            f'<div class="offer"><div><p class="sub-k">{b["gets_label"]}</p><ul class="gets">{gets}</ul></div>'
-            f'{sample}</div>'
-            f'<div class="request">'
-            f'<div class="request-copy"><p class="sub-k">{b["steps_label"]}</p><ol class="how">{steps_html}</ol></div>'
-            f'{form}</div></div></section>{LEAD_JS}')
-
-
-def cta(b, site):
-    return (f'<section class="cta-wrap"{head_of(b)}><div class="wrap"><div class="cta">'
-            f'<h2>{b["title"]}</h2>'
-            f'<p>{b["text"]}</p>{buttons(b.get("actions"))}</div></div></section>')
 
 
 def access_guide(b, site):
@@ -523,67 +272,34 @@ GUIDE_JS = """<script>
 </script>"""
 
 
-BLOCKS = {"hero": hero, "logos": logos, "figures": figures, "services": services,
-          "work": work, "systems": systems, "cases": cases, "steps": steps, "about": about,
-          "analysis": analysis, "cta": cta, "access_guide": access_guide}
+BLOCKS = {"access_guide": access_guide}
 
 
 def doc_body(pg) -> str:
-    """A long-form page: privacy policy, app page."""
+    """A long-form page: privacy policy, terms, app page."""
     date = f'<p class="date">Last updated {pg["updated"]}</p>' if pg.get("updated") else ""
     secs = "".join(f'<section><h2>{s["title"]}</h2><div class="body">{paras(s["body"])}</div></section>'
                    for s in pg["sections"])
-    return (f'<main class="doc" id="main" tabindex="-1"><div class="wrap">'
+    return (f'<div class="doc"><div class="wrap">'
             f'<header><p class="kicker">{pg.get("kicker", "HyporDigital")}</p><h1>{pg["heading"]}</h1>'
             f'<p class="lede">{pg["lede"]}</p>{date}</header>'
-            f'<article class="panel light doc-panel">{secs}</article></div></main>')
+            f'<article class="panel light doc-panel">{secs}</article></div></div>')
 
 
-# ------------------------------------------------------------------ chrome
-def brand(site, label=True) -> str:
-    """The icon plus the two-weight wordmark (Hypor bold, Digital lighter)."""
-    w1, w2 = site.get("wordmark", [site["name"], ""])
-    aria = f' aria-label="{a(site["name"])} home"' if label else ""
-    return (f'<a class="brand" href="index.html"{aria}>'
-            f'<img src="{a(site.get("icon", site["logo"]))}" alt="" width="34" height="34">'
-            f'<span>{escape(w1)}<span class="w2">{escape(w2)}</span></span></a>')
-
-
-def header(site) -> str:
-    nav = "".join(link(t, h) for t, h in site["header"]["nav"])
-    label, href = site["header"]["cta"]
-    return (f'<header class="top"><div class="wrap">{brand(site)}'
-            f'<nav aria-label="Main">{nav}</nav>'
-            f'<div class="top-right">{link(label, href, "btn primary small")}'
-            f'<details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>'
-            f'<nav aria-label="Mobile">{nav}{link(label, href)}</nav></details></div>'
-            f'</div></header>')
-
-
-def footer(site) -> str:
-    f = site["footer"]
-    cols = "".join(
-        f'<div class="col"><p class="h">{escape(c["title"])}</p><ul>'
-        + "".join(f"<li>{link(t, h)}</li>" for t, h in c["links"])
-        + "</ul></div>"
-        for c in f.get("columns", []))
-    return (f'<footer class="foot"><div class="wrap"><div class="foot-grid">'
-            f'<div class="col about-col">{brand(site, label=False)}'
-            f'<p>{f.get("blurb", "")}</p>{link(site["email"], "mailto:" + site["email"], "mail")}</div>'
-            f'{cols}</div><div class="foot-line"><span>{f["line"]}</span></div></div></footer>')
-
-
-def schema(site, pg) -> str:
+# ------------------------------------------------------------------ search engines and tags
+def schema(site, desc) -> str:
+    """What the business is (ProfessionalService) and the site's name (WebSite), for search engines."""
     url = site["url"]
-    data = {
+    business = {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
+        "@id": url + "/#business",
         "name": site["name"],
         "url": url + "/",
         "logo": f'{url}/{site["logo"]}',
         "image": f'{url}/{site["og_image"]}',
         "email": site["email"],
-        "description": " ".join(pg["description"].split()),
+        "description": desc,
         "address": {"@type": "PostalAddress", "addressLocality": site["locality"],
                     "addressRegion": site["region"], "addressCountry": site["country"]},
         "areaServed": {"@type": "Country", "name": "United States"},
@@ -591,7 +307,10 @@ def schema(site, pg) -> str:
         "sameAs": [site["linkedin"]],
         "knowsAbout": site["services_offered"],
     }
-    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
+    website = {"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], "url": url + "/",
+               "publisher": {"@id": url + "/#business"}}
+    return "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>'
+                   for x in (business, website))
 
 
 def gtag(site) -> str:
@@ -624,39 +343,46 @@ def gtm_body(site) -> str:
             'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n')
 
 
-# ------------------------------------------------------------------ motion
-# Charles, 11/08/2026: motion in the spirit of digitalsilk.com (headings rising through a mask, reveals on scroll,
-# figures counting up, a line drawing across the process). Only with JavaScript and without reduced motion: the head
-# script adds .m; if the motion script never starts, the guard drops .m after 4 seconds so nothing stays hidden.
-# The script itself lives in motion.js beside site.css and is inlined the same way. It loads Lenis last, so the
-# page never waits on the CDN.
-MOTION_HEAD = ("<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var r=document.documentElement;"
-               "r.classList.add('m');setTimeout(function(){if(!window.__hdm)r.classList.remove('m')},4000)}</script>")
+# ------------------------------------------------------------------ pages
+def homepage_body(d) -> str:
+    return "".join([
+        home.nav(d["nav"]), '<main id="main">', home.hero(d["hero"]),
+        home.services(d["services"]) if d.get("services") else "",
+        home.surface(d["surface"]), home.under(d["under"]), home.results(d["results"]),
+        home.operate(d["operate"]) if d.get("operate") else "",
+        home.analysis(d["analysis"]) if d.get("analysis") else "",
+        home.faq(d["faq"]) if d.get("faq") else "", home.about(d["about"]), "</main>",
+        home.footer(d["footer"])])
 
-MOTION_JS = "<script>\n" + (HERE / "motion.js").read_text(encoding="utf-8") + "</script>"
 
-
-
-def page(site, pg, css) -> str:
+def page(site, home_d, pg, css, docs_css, js) -> str:
     url = site["url"]
-    path = "" if pg["file"] == "index.html" else pg["file"]
+    is_home = pg["file"] == "index.html"
+    path = "" if is_home else pg["file"]
     canonical = f"{url}/{path}"
-    desc = " ".join(pg["description"].split())
-    body = ("".join(BLOCKS[k](v, site) for b in pg["blocks"] for k, v in b.items())
-            if "blocks" in pg else doc_body(pg))
-    main_open, main_close = ('<main id="main" tabindex="-1">', "</main>") if "blocks" in pg else ("", "")
-    ld = schema(site, pg) if pg["file"] == "index.html" else ""
+    meta = home_d["meta"] if is_home else pg
+    title = meta["title"]
+    desc = " ".join(meta["description"].split())
+    if is_home:
+        body = homepage_body(home_d)
+        ld = schema(site, desc) + (home.faq_data(home_d["faq"]) if home_d.get("faq") else "")
+        style, body_cls = css, ""
+    else:
+        inner = ("".join(BLOCKS[k](v, site) for b in pg["blocks"] for k, v in b.items())
+                 if "blocks" in pg else doc_body(pg))
+        body = (home.nav(home_d["nav"], base="./") + f'<main id="main" class="doc-main">{inner}</main>'
+                + home.footer(home_d["footer"], base="./"))
+        ld, style, body_cls = "", css + "\n" + docs_css, ' class="doc-page"'
     return f"""<!doctype html>
 <html lang="en-US"><head><meta charset="utf-8">
 {gtm_head(site)}{gtag(site)}<meta name="viewport" content="width=device-width,initial-scale=1">
-{MOTION_HEAD}
-<title>{escape(pg["title"])}</title>
+<title>{escape(title)}</title>
 <meta name="description" content="{a(desc)}">
 <link rel="canonical" href="{a(canonical)}">
-<meta name="theme-color" content="#0A0C18">
+<meta name="theme-color" content="{a(site.get("theme_color", "#080b0d"))}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{a(site["name"])}">
-<meta property="og:title" content="{a(pg["title"])}">
+<meta property="og:title" content="{a(title)}">
 <meta property="og:description" content="{a(desc)}">
 <meta property="og:url" content="{a(canonical)}">
 <meta property="og:image" content="{a(url + "/" + site["og_image"])}">
@@ -666,15 +392,15 @@ def page(site, pg, css) -> str:
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 {FONTS}
 <style>
-{css}
+{FONT_FACES}{style}
 </style>
 {ld}
-</head><body>
+</head><body{body_cls}>
 {gtm_body(site)}<a class="skip" href="#main">Skip to content</a>
-{header(site)}
-{main_open}{body}{main_close}
-{footer(site)}
-{MOTION_JS}
+{body}
+<div class="grain" aria-hidden="true"></div>
+<script>
+{js}</script>
 </body></html>
 """
 
@@ -695,24 +421,32 @@ def write(path: Path, text: str) -> bool:
 def main() -> int:
     site = yaml.safe_load((HERE / "site.yaml").read_text(encoding="utf-8"))
     css = (HERE / "site.css").read_text(encoding="utf-8")
-    pages = []
+    docs_css = (HERE / "docs.css").read_text(encoding="utf-8")
+    js = (HERE / "site.js").read_text(encoding="utf-8")
+    pgs = {}
     for y in sorted(HERE.glob("*.yaml")):
         if y.name == "site.yaml":
             continue
         try:
-            pg = yaml.safe_load(y.read_text(encoding="utf-8"))
+            pgs[y.name] = yaml.safe_load(y.read_text(encoding="utf-8"))
         except yaml.YAMLError as ex:
-            print(f"  FAILED {y.name} doesn't parse, nothing built from it: {ex}")
+            print(f"  FAILED {y.name} doesn't parse, nothing built: {ex}")
             return 1
+    home_d = pgs.get("index.yaml")
+    if not home_d or home_d.get("file") != "index.html":
+        print("  FAILED index.yaml is missing or doesn't say file: index.html")
+        return 1
+    pages = []
+    for name, pg in pgs.items():
         out = HERE / pg["file"]
-        changed = write(out, page(site, pg, css))
+        changed = write(out, page(site, home_d, pg, css, docs_css, js))
         print(f"  {'built ' if changed else 'same  '} {out.name}")
         pages.append(pg["file"])
 
     today = datetime.now().strftime("%Y-%m-%d")
     urls = "".join(
         f"<url><loc>{site['url']}/{'' if p == 'index.html' else p}</loc><lastmod>{today}</lastmod></url>"
-        for p in sorted(pages, key=lambda p: p != "index.html"))
+        for p in sorted(pages, key=lambda p: (p != "index.html", p)))
     write(HERE / "sitemap.xml",
           f'<?xml version="1.0" encoding="UTF-8"?>\n'
           f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
