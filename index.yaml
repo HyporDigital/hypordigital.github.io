@@ -811,32 +811,17 @@ industries:
   list: [medical supply, veterinary, B2B wholesale, luxury billiards, arcade games, pickleball,
          outdoor games, sporting goods, luxury jewelry, luxury watches, outdoor media, online gaming,
          outdoor survival, dental, sports teams]
-
-# Full-width photos between sections (Charles, 11/22/2026: bring the pictures back). Each goes after the
-# section named in `after:` (services, surface, under, results, industries, faq, about). Keep the page's
-# picture order: water at the top, lava toward the bottom. All three are licensed Adobe Stock photos,
-# saved as WebP at band size. `line:` is optional words over the photo.
-photo_bands:
-- after: surface
-  # The surf lit from underneath where lava meets the sea (a still from Adobe Stock 215143413).
-  image: images/band-surf-glow.webp
-  alt: Waves lit orange from below where lava runs into the sea, steam rising behind them
-  focus: "50% 70%"
-- after: under
-  # Gray crust with the heat running underneath (Adobe Stock 127031585).
+  # The photo behind the strip, darkened so the names read over it: gray crust with the heat running
+  # underneath (Adobe Stock 127031585). It's the page's one section photo since 11/22/2026 (the surf glow
+  # was tried here first; the FAQ and About photos were taken out). Delete the two lines for a plain strip.
   image: images/band-crust-flow.webp
-  alt: Gray lava crust with bright orange lava flowing out from underneath it
-  focus: "50% 62%"
-  line: Growth runs under the surface.
-- after: faq
-  # Lava pouring off a black cliff into the ocean (Adobe Stock 133060461).
-  image: images/band-ocean-entry.webp
-  alt: Lava pouring from a black cliff into the ocean, steam rising above it
-  focus: "30% 55%"
+  focus: "50% 58%"
 
 faq:
   id: faq
   title: Questions people ask us
+  # Optional: `image:`, `image_alt:` and `focus:` here put a tall photo under the title, beside the answers
+  # (tried 11/22/2026 with images/band-ocean-entry.webp, then taken out).
   items:
   - q: "What does HyporDigital do?"
     a: >-
@@ -881,6 +866,7 @@ faq:
 
 about:
   id: about
+  # Optional: `image:` and `focus:` here put a faded photo behind this section (tried 11/22/2026, taken out).
   lead: One partner, accountable for the whole picture.
   copy:
   - >-

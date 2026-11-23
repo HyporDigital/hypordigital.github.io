@@ -345,22 +345,13 @@ def gtm_body(site) -> str:
 
 # ------------------------------------------------------------------ pages
 def homepage_body(d) -> str:
-    """The homepage's sections in order. A section left out of index.yaml is skipped; each photo band in
-    `photo_bands:` goes after the section its `after:` names."""
+    """The homepage's sections in order; a section left out of index.yaml is skipped."""
     sections = [
         ("hero", home.hero), ("services", home.services), ("surface", home.surface), ("under", home.under),
         ("results", home.results), ("operate", home.operate), ("industries", home.industries),
         ("analysis", home.analysis), ("faq", home.faq), ("about", home.about)]
-    bands = d.get("photo_bands") or []
-    known = {k for k, _ in sections}
-    for b in bands:
-        if b.get("after") not in known:
-            print(f"  note: photo band {b.get('image')} names after: {b.get('after')!r}, which isn't a section; left out")
     out = [home.nav(d["nav"]), '<main id="main">']
-    for key, draw in sections:
-        if d.get(key):
-            out.append(draw(d[key]))
-            out += [home.photo_band(b) for b in bands if b.get("after") == key]
+    out += [draw(d[key]) for key, draw in sections if d.get(key)]
     out += ["</main>", home.footer(d["footer"])]
     return "".join(out)
 

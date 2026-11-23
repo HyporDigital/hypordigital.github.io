@@ -1498,7 +1498,7 @@ ul,ol{list-style:none}
 .foot-top h2 a:hover{color:var(--ember)}
 .doc-main{padding-top:72px}
 
-/* ---- 11/22/2026 adjustments: the industries strip, the photo bands, the stage on phones ---- */
+/* ---- 11/22/2026 adjustments: the industries strip, the section photos, the stage on phones ---- */
 /* Industries served: one line of names scrolling sideways, every other one outlined like the channels list.
    Two copies of the list sit side by side, so moving by half its width loops without a seam. */
 .inds-strip{background:var(--black);padding:clamp(70px,calc(9*var(--u)),130px) 0 clamp(6px,calc(1.5*var(--u)),20px);overflow:hidden}
@@ -1515,15 +1515,6 @@ ul,ol{list-style:none}
   .mq-track{flex-wrap:wrap}
   .mq-track[aria-hidden]{display:none}
 }
-
-/* Photo bands: a full-width photo between two sections, darkened at both edges so it sits between them. */
-.photo-band{position:relative;margin:0;height:clamp(230px,calc(36*var(--u)),520px);overflow:hidden;background:var(--black)}
-.photo-band img{display:block;width:100%;height:100%;object-fit:cover}
-.photo-band::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(8,11,13,.5) 0,rgba(8,11,13,0) 26%,rgba(8,11,13,0) 66%,rgba(8,11,13,.62) 100%)}
-.band-line{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:clamp(22px,calc(4*var(--u)),58px);margin:0;
-  font:900 clamp(38px,calc(7*var(--u)),104px)/.88 var(--disp);text-transform:uppercase;color:var(--bone);max-width:11em;text-wrap:balance}
-@media (max-width:700px){.photo-band{height:clamp(190px,56vw,300px)}}
 
 /* The stage on phones: the row of steps stays pinned under the top bar while the stage is on screen, each
    scene shows its title, then its picture (drawn at a set width and scaled down to fit, like a screenshot,
@@ -1548,6 +1539,32 @@ ul,ol{list-style:none}
 /* Channels: on phones a long item ("Browse Abandonment") wraps at its space instead of pushing the page sideways. */
 @media (max-width:700px){.chan-words .w{white-space:normal}}
 @media (max-width:900px){.player.on .scene .scene-art.art-fluid{width:auto;zoom:1}}
+
+/* Section photos (11/22/2026): behind the industries strip and the About section, and as a tall accent beside
+   the FAQ. Each is darkened or faded so the words over or beside it stay easy to read. */
+.sec-photo{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.inds-strip.has-photo{position:relative;isolation:isolate;padding-bottom:clamp(70px,calc(9*var(--u)),130px)}
+.inds-strip.has-photo::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,var(--black) 0,rgba(8,11,13,.6) 32%,rgba(8,11,13,.55) 64%,var(--black) 100%)}
+.inds-strip.has-photo>:not(.sec-photo){position:relative;z-index:2}
+.inds-strip.has-photo .marker{color:var(--bone)}
+.about.has-photo{position:relative;isolation:isolate;overflow:hidden}
+.about.has-photo .sec-photo{width:62%;opacity:.55;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.7) 45%,transparent 100%),linear-gradient(180deg,transparent 0,#000 22%,#000 70%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.7) 45%,transparent 100%),linear-gradient(180deg,transparent 0,#000 22%,#000 70%,transparent 100%);
+  mask-composite:intersect}
+.about.has-photo>:not(.sec-photo){position:relative;z-index:1}
+.faq-side{grid-column:1/5;position:sticky;top:110px;align-self:start}
+.faq-side .sec-h{grid-column:auto}
+.faq-photo{margin:clamp(28px,calc(3.5*var(--u)),48px) 0 0;aspect-ratio:4/5;max-height:62vh;overflow:hidden;position:relative}
+.faq-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.faq-photo::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px var(--line-d)}
+@media (max-width:900px){
+  .faq-side{position:static;grid-column:1/-1}
+  .faq-photo{aspect-ratio:16/9;max-height:none;margin:22px 0 30px}
+  .about.has-photo .sec-photo{width:100%;opacity:.32;height:60%;
+    -webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.6) 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.6) 55%,transparent 100%)}
+}
 
 /* The secondary pages (privacy, terms, the app pages, the Google access guide): docs.css is inlined after
    site.css on those pages only. Built by make_docs_css from the old site's rules (HyporPlum), scoped under

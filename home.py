@@ -1066,8 +1066,10 @@ def analysis(d) -> str:
 def faq(d) -> str:
     """Questions and answers, always open, so they read without any script."""
     items = "".join(f'<div><h3>{e(i["q"])}</h3><p>{e(i["a"])}</p></div>' for i in d["items"])
+    pic = (f'<figure class="faq-photo"><img src="{e(d["image"])}" alt="{e(d.get("image_alt", ""))}" loading="lazy" '
+           f'decoding="async" style="object-position:{e(d.get("focus", "50% 50%"))}"></figure>') if d.get("image") else ""
     return f'''<section class="faq" id="{e(d["id"])}">
-<h2 class="sec-h">{e(d["title"])}</h2>
+<div class="faq-side"><h2 class="sec-h">{e(d["title"])}</h2>{pic}</div>
 <div class="faq-list">{items}</div>
 </section>'''
 
@@ -1089,27 +1091,29 @@ def about(d) -> str:
     if inds:  # the old inline list; the industries now have their own scrolling strip (industries())
         run = ", ".join(inds[:-1]) + " and " + inds[-1]
         line = f'<p class="inds">{e(d.get("industries_lead", ""))} {e(run)}.</p>'
-    return f'''<section class="about" id="{e(d["id"])}">
+    return f'''<section class="about{" has-photo" if d.get("image") else ""}" id="{e(d["id"])}">{backdrop(d)}
 <h2>{e(d["lead"])}</h2>
 <div class="about-copy">{copy}<ul class="facts">{facts}</ul></div>
 {line}</section>'''
+
+
+def backdrop(d) -> str:
+    """A section's photo behind its content: decorative, so no alt text; the CSS darkens and fades it."""
+    if not d.get("image"):
+        return ""
+    return (f'<img class="sec-photo" src="{e(d["image"])}" alt="" loading="lazy" decoding="async" '
+            f'style="object-position:{e(d.get("focus", "50% 50%"))}">')
 
 
 def industries(d) -> str:
     """One line of industry names that scrolls sideways on its own. The list is written twice so the loop
     has no seam; the second copy is hidden from screen readers."""
     items = "".join(f"<li>{e(x)}</li>" for x in d["list"])
-    return f'''<section class="inds-strip" aria-label="{e(d["label"])}">
+    return f'''<section class="inds-strip{" has-photo" if d.get("image") else ""}" aria-label="{e(d["label"])}">{backdrop(d)}
 <p class="marker">{e(d["label"])}</p>
 <div class="marquee"><ul class="mq-track">{items}</ul><ul class="mq-track" aria-hidden="true">{items}</ul></div>
 </section>'''
 
-
-def photo_band(b) -> str:
-    """A full-width photo between two sections, with optional words over it."""
-    line = f'<p class="band-line">{e(b["line"])}</p>' if b.get("line") else ""
-    return (f'<figure class="photo-band{" has-line" if line else ""}"><img src="{e(b["image"])}" alt="{e(b["alt"])}" '
-            f'loading="lazy" decoding="async" style="object-position:{e(b.get("focus", "50% 50%"))}">{line}</figure>')
 
 
 def footer(d, base="") -> str:
