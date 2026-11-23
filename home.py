@@ -1084,13 +1084,32 @@ def faq_data(d) -> str:
 def about(d) -> str:
     copy = "".join(f"<p>{e(p)}</p>" for p in d["copy"])
     facts = "".join(f"<li><b>{e(n)}</b> {e(t)}</li>" for n, t in d["facts"])
-    inds = d["industries"]
-    run = ", ".join(inds[:-1]) + " and " + inds[-1]
+    inds = d.get("industries")
+    line = ""
+    if inds:  # the old inline list; the industries now have their own scrolling strip (industries())
+        run = ", ".join(inds[:-1]) + " and " + inds[-1]
+        line = f'<p class="inds">{e(d.get("industries_lead", ""))} {e(run)}.</p>'
     return f'''<section class="about" id="{e(d["id"])}">
 <h2>{e(d["lead"])}</h2>
 <div class="about-copy">{copy}<ul class="facts">{facts}</ul></div>
-<p class="inds">{e(d["industries_lead"])} {e(run)}.</p>
+{line}</section>'''
+
+
+def industries(d) -> str:
+    """One line of industry names that scrolls sideways on its own. The list is written twice so the loop
+    has no seam; the second copy is hidden from screen readers."""
+    items = "".join(f"<li>{e(x)}</li>" for x in d["list"])
+    return f'''<section class="inds-strip" aria-label="{e(d["label"])}">
+<p class="marker">{e(d["label"])}</p>
+<div class="marquee"><ul class="mq-track">{items}</ul><ul class="mq-track" aria-hidden="true">{items}</ul></div>
 </section>'''
+
+
+def photo_band(b) -> str:
+    """A full-width photo between two sections, with optional words over it."""
+    line = f'<p class="band-line">{e(b["line"])}</p>' if b.get("line") else ""
+    return (f'<figure class="photo-band{" has-line" if line else ""}"><img src="{e(b["image"])}" alt="{e(b["alt"])}" '
+            f'loading="lazy" decoding="async" style="object-position:{e(b.get("focus", "50% 50%"))}">{line}</figure>')
 
 
 def footer(d, base="") -> str:

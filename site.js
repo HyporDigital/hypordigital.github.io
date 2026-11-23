@@ -83,6 +83,27 @@
     player.classList.add('on');
     bar.hidden = false;
 
+    // Phones: each scene's picture is drawn at a set width (--art-w in the CSS: 480px, 600px for the wide
+    // ones) and scaled down with zoom to the width there is, so it reads like a screenshot of the desktop
+    // picture instead of squeezing. The pinned row of steps sits just under the top bar (--nav-h).
+    var navBar = document.querySelector('.nav');
+    var stage = player.querySelector('.scenes');
+    function fitArt() {
+      if (navBar) player.style.setProperty('--nav-h', Math.round(navBar.getBoundingClientRect().bottom + 6) + 'px');
+      scenes.forEach(function (s) {
+        var a = s.querySelector('.scene-art');
+        if (!a) return;
+        if (!narrow.matches) { a.style.removeProperty('--z'); return; }
+        var cs = getComputedStyle(s), want = parseFloat(getComputedStyle(a).getPropertyValue('--art-w')) || 480;
+        var room = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        a.style.setProperty('--z', Math.min(1, room / want).toFixed(4));
+        a.classList.toggle('art-fluid', room >= want);   // tablets: room to spare, so it fills the width
+      });
+    }
+    fitArt();
+    window.addEventListener('resize', fitArt);
+    if (narrow.addEventListener) narrow.addEventListener('change', fitArt);
+
     // How long a scene stays up: its own data-seconds, or the stage's.
     function spanOf(i) { return (parseFloat(scenes[i].getAttribute('data-seconds')) || span / 1000) * 1000; }
 

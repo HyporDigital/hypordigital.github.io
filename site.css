@@ -1471,3 +1471,54 @@ ul,ol{list-style:none}
 .foot-top h2 a{color:inherit;text-decoration:none}
 .foot-top h2 a:hover{color:var(--ember)}
 .doc-main{padding-top:72px}
+
+/* ---- 11/22/2026 adjustments: the industries strip, the photo bands, the stage on phones ---- */
+/* Industries served: one line of names scrolling sideways, every other one outlined like the channels list.
+   Two copies of the list sit side by side, so moving by half its width loops without a seam. */
+.inds-strip{background:var(--black);padding:clamp(70px,calc(9*var(--u)),130px) 0 clamp(6px,calc(1.5*var(--u)),20px);overflow:hidden}
+.inds-strip .marker{padding:0 var(--pad);color:var(--soft)}
+.marquee{display:flex;width:max-content;margin-top:clamp(16px,calc(2*var(--u)),28px);animation:mq 80s linear infinite}
+.marquee:hover{animation-play-state:paused}
+.mq-track{display:flex;list-style:none;margin:0;padding:0}
+.mq-track li{display:flex;align-items:center;white-space:nowrap;font:800 clamp(38px,calc(6*var(--u)),86px)/1.08 var(--disp);text-transform:uppercase}
+.mq-track li:nth-child(even){color:transparent;-webkit-text-stroke:1.3px rgba(232,225,211,.8)}
+.mq-track li::after{content:"";flex:none;width:.2em;height:.2em;border-radius:50%;background:var(--ember);margin:0 .45em}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .marquee{animation:none;width:auto;padding:0 var(--pad)}
+  .mq-track{flex-wrap:wrap}
+  .mq-track[aria-hidden]{display:none}
+}
+
+/* Photo bands: a full-width photo between two sections, darkened at both edges so it sits between them. */
+.photo-band{position:relative;margin:0;height:clamp(230px,calc(36*var(--u)),520px);overflow:hidden;background:var(--black)}
+.photo-band img{display:block;width:100%;height:100%;object-fit:cover}
+.photo-band::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,11,13,.5) 0,rgba(8,11,13,0) 26%,rgba(8,11,13,0) 66%,rgba(8,11,13,.62) 100%)}
+.band-line{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:clamp(22px,calc(4*var(--u)),58px);margin:0;
+  font:900 clamp(38px,calc(7*var(--u)),104px)/.88 var(--disp);text-transform:uppercase;color:var(--bone);max-width:11em;text-wrap:balance}
+@media (max-width:700px){.photo-band{height:clamp(190px,56vw,300px)}}
+
+/* The stage on phones: the row of steps stays pinned under the top bar while the stage is on screen, each
+   scene shows its title, then its picture (drawn at a set width and scaled down to fit, like a screenshot,
+   by site.js), then its words, and the back and next buttons float at the bottom of the screen. */
+@media (max-width:900px){
+  .player.on .loop{position:sticky;top:var(--nav-h,74px);z-index:6;background:var(--deep);padding:6px var(--pad) 6px;
+    box-shadow:0 12px 16px -12px rgba(0,0,0,.7)}
+  .player.on .scene.on{display:flex;flex-direction:column;padding-top:28px}
+  .player.on .scene-side,.player.on .scene-side .play-copy{display:contents}
+  .player.on .scene .play-copy>h3{order:1}
+  .player.on .scene .scene-art{order:2;flex:none;width:var(--art-w,480px);max-width:none;zoom:var(--z,1);margin:22px 0 4px}
+  .player.on .scene.scene-wide .scene-art{--art-w:600px}
+  .player.on .scene .play-copy>p:not(.grow){order:3;margin-top:24px}
+  .player.on .scene .play-copy>.grow{order:4}
+  .player.on .scene .play-copy>.more{order:5}
+  .player.on .scene .proofs{order:6}
+  .player.on .stage-bar{position:sticky;bottom:14px;z-index:6;width:max-content;margin:26px auto 0;padding:6px 16px 6px 6px;gap:8px;
+    background:rgba(8,11,13,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line-d);border-radius:999px}
+  .player.on .sb-btn{width:42px;height:42px}
+  .player.on .sb-count{font-size:18px;margin-left:6px}
+}
+/* Channels: on phones a long item ("Browse Abandonment") wraps at its space instead of pushing the page sideways. */
+@media (max-width:700px){.chan-words .w{white-space:normal}}
+@media (max-width:900px){.player.on .scene .scene-art.art-fluid{width:auto;zoom:1}}

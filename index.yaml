@@ -65,7 +65,7 @@ hero:
   # image: "https://images.unsplash.com/photo-1602287389013-cb4321544a54?w=2400&q=75&auto=format&fit=crop"
   image: images/lava-ocean-entry-video-still.jpg
   video: video/lava-ocean-entry-loop.mp4
-  image_alt: Two streams of lava pouring off dark rock into the ocean, wrapped in blue-grey steam
+  image_alt: Two streams of lava pouring off dark rock into the ocean, wrapped in blue-gray steam
   # Which part of the photo stays in view when it is cropped (left-right, top-bottom).
   image_focus: "50% 50%"
   # Tried before this: photo-1506875644286-0fa3dc4df91f (dark water from above).
@@ -94,7 +94,7 @@ services:
     link: [See it show up in search, "#search-ads"]
   - id: service-marketplaces
     title: Amazon, Walmart and marketplace advertising
-    text: Listings and ads on Amazon, Walmart, Wayfair and other retailers.
+    text: Listings and ads on Amazon, Walmart and other retailers.
     link: [See marketplace results, "#results"]
   - id: service-social
     title: Social media content and paid social
@@ -126,8 +126,9 @@ surface:
     items: [Shopify stores, Collection pages, Buying guides, Landing pages, SEO]
   - label: After the first visit
     # The full funnel after the first visit (11/20/2026 second pass).
-    # Each item stays on one line in giant type, so keep every one under about 18 characters or the
-    # page scrolls sideways ("Abandoned cart and browse emails" did).
+    # Each item stays on one line in giant type on wider screens, so keep every one under about 18
+    # characters ("Abandoned cart and browse emails" made the page scroll sideways). On phones a long
+    # item wraps at its spaces (since 11/22/2026).
     items: [Retargeting Ads, Browse Abandonment, Cart Abandonment, Welcome Series, Post Purchase]
   aside:
     figure: 15+
@@ -616,7 +617,7 @@ under:
       and searches are working, what needs fixing, and which of our changes moved which number.
     grow: You always know where your money goes, what it brings back, and what we're doing next.
     proofs:
-    - ["11x", "ROAS across Amazon, Walmart and Wayfair for a full year"]
+    - ["11x", "ROAS across Amazon, Walmart and other marketplaces for a full year"]
     art:
       heading: Monthly report
       brand: Your Brand · October
@@ -793,44 +794,46 @@ results:
     label: Walmart ad sales over the holiday season, year over year
     who: Game-table and outdoor-games brand
   rows:
-  - ["11x", "ROAS across Amazon, Walmart and Wayfair for a full year", "Multi-brand sporting goods company"]
+  - ["11x", "ROAS across Amazon, Walmart and other marketplaces for a full year", "Multi-brand sporting goods company"]
   - ["10:1", "return on Google Ads in a store's first 12 months", "Medical and veterinary store"]
   - ["800%", "more effective Google Ads on 40% less spend", "Luxury jeweler"]
-  - ["2x+", "year-over-year sales for a flagship collection on Wayfair", "Premium billiards brand"]
+  - ["2x+", "year-over-year sales for a flagship collection on a leading marketplace", "Premium billiards brand"]
   - ["11%", "of total company revenue from a channel opened in under a year", "Medical and veterinary supplier"]
   - ["+30%", "average monthly sales within three months", "Arcade-game brand"]
   - ["2.2M", "pickleballs kept out of landfills", "Pickleball brand"]
   note: Client names are kept confidential.
 
-operate:
-  id: operate
-  marker: How we operate
-  title: We make the change. Then we show what it did.
-  intro: >-
-    Most agencies send a report and a list of suggestions. We run one connected system for each
-    client. It reads the numbers, we make the changes, and it records what each change did.
-  ways:
-  - ["One team, four jobs", "Paid media and marketplaces, Shopify stores, systems and automation, brand and content. One team does all four, so nothing falls between agencies."]
-  - ["A database of your own", "Every client gets their own database, tailored to their needs. Every report is built from that one source of truth."]
-  - ["We act on what we find", "The system that reads your numbers also carries the changes back out: bids, budgets and keywords, marketplace listings, store pages, posts and emails."]
-  - ["Every change is logged", "Each change we make is recorded with its date. When the next numbers come in, your monthly report shows which change moved which number."]
-  - ["Checked every day", "A retailer selling under your minimum price, ads running on an item that's out of stock, a budget spending too fast, a ranking that dropped. You hear about it that day, not in a weekly report."]
-  # A made-up month of changes, each with the result it produced.
-  log:
-    heading: Change log
-    brand: Northline Outdoor
-    period: November
-    cols: [Date, What we changed, What moved]
-    rows:
-    - ["Nov 3", "Moved $40 a day from brand searches to category searches", "+18% new customers"]
-    - ["Nov 6", "Rewrote the titles on 12 marketplace listings", "5 more page-one searches"]
-    - ["Nov 10", "Paused ads on 3 items that sold out", "$310 not wasted"]
-    - ["Nov 14", "Added a sizing guide to the best-selling collection", "+9% added to cart"]
-    - ["Nov 18", "Sent the cart reminder an hour sooner", "+11 orders"]
-    annotation: Your monthly report is built from this.
 
-# Questions people ask, shown always open just before About. The same list also builds the FAQ data
-# that search engines and AI answers read, so the page and that data can never disagree.
+# Industries served, as one line of names that scrolls sideways on its own (Charles, 11/22/2026). It sits
+# after Results. It stops while the pointer is over it, and sits still for visitors who turn motion off.
+industries:
+  label: Industries served and growing
+  list: [medical supply, veterinary, B2B wholesale, luxury billiards, arcade games, pickleball,
+         outdoor games, sporting goods, luxury jewelry, luxury watches, outdoor media, online gaming,
+         outdoor survival, dental, sports teams]
+
+# Full-width photos between sections (Charles, 11/22/2026: bring the pictures back). Each goes after the
+# section named in `after:` (services, surface, under, results, industries, faq, about). Keep the page's
+# picture order: water at the top, lava toward the bottom. All three are licensed Adobe Stock photos,
+# saved as WebP at band size. `line:` is optional words over the photo.
+photo_bands:
+- after: surface
+  # The surf lit from underneath where lava meets the sea (a still from Adobe Stock 215143413).
+  image: images/band-surf-glow.webp
+  alt: Waves lit orange from below where lava runs into the sea, steam rising behind them
+  focus: "50% 70%"
+- after: under
+  # Gray crust with the heat running underneath (Adobe Stock 127031585).
+  image: images/band-crust-flow.webp
+  alt: Gray lava crust with bright orange lava flowing out from underneath it
+  focus: "50% 62%"
+  line: Growth runs under the surface.
+- after: faq
+  # Lava pouring off a black cliff into the ocean (Adobe Stock 133060461).
+  image: images/band-ocean-entry.webp
+  alt: Lava pouring from a black cliff into the ocean, steam rising above it
+  focus: "30% 55%"
+
 faq:
   id: faq
   title: Questions people ask us
@@ -848,7 +851,7 @@ faq:
   - q: "Which advertising platforms do you manage?"
     a: >-
       Google Ads, Performance Max and YouTube; Meta, TikTok, Pinterest and Reddit; and retail media
-      on Amazon, Walmart, Wayfair and Home Depot.
+      on Amazon, Walmart and other marketplaces.
   # Added 11/20/2026 (second pass). Like every item here, it also goes into the FAQ data.
   - q: "Do you optimize product listings for SEO and AI search?"
     a: >-
@@ -891,14 +894,13 @@ about:
   - >-
     The film at the top of this page is lava meeting the ocean, which is how new land is made. A brand
     grows the same way, at the point where its store, its ads, its content and its numbers meet.
+  # Only figures that show range and scale (Charles, 11/22/2026): no count of brands. "15 industries" is the
+  # number of industries in the scrolling strip (industries: below); change both together.
   facts:
-  - ["9", "brands grown"]
   - ["15+", "sales channels managed"]
   - ["90K+", "products in the largest catalog"]
-  industries_lead: "Industries Serviced and Growing:"
-  industries: [medical supply, veterinary, B2B wholesale, luxury billiards, arcade games, pickleball,
-               outdoor games, sporting goods, luxury jewelry, luxury watches, outdoor media, online gaming,
-               outdoor survival, dental, sports teams]
+  - ["10+", "years running ecommerce and marketplaces"]
+  - ["15", "industries served"]
 
 footer:
   # 11/22/2026: the form lives here now, on the footer's own picture, and it starts a conversation
@@ -958,6 +960,6 @@ footer:
   # Footer video: licensed, Adobe Stock 215143413, resized with the ends crossfaded so it loops.
   # Delete the video line to go back to the photo alone.
   video: video/lava-ocean-entry-loop.mp4
-  photo_alt: Two streams of lava pouring off dark rock into the ocean, wrapped in blue-grey steam
+  photo_alt: Two streams of lava pouring off dark rock into the ocean, wrapped in blue-gray steam
   texture: "https://images.unsplash.com/photo-1569622332090-9ed0fcc3bf35?w=2000&q=75&auto=format&fit=crop"
   legal: HyporDigital LLC. Chicagoland, serving the US.
