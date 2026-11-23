@@ -213,7 +213,7 @@ under:
     # read, then the overall grade lands and the first moves replace the running lines.
     art:
       heading: Brand analysis
-      site: yourbrand.com
+      site: trailrun.com
       running: Analyzing
       done: 11 areas graded
       checking: Checking
@@ -280,7 +280,7 @@ under:
       sources: [Your answers, Brand analysis, Collected reviews, Website messaging, Rival messaging, Product details]
       combining: Combining sources
       guide_heading: Brand guide
-      guide_sub: Your brand
+      guide_sub: TrailRun
       # Each line: [what it covers, the line, where it came from]
       guide:
       - [Voice, "Plainspoken, outdoorsy, humble", Your answers]
@@ -316,18 +316,18 @@ under:
       search_label: Google search
       query: waterproof trail shoes wide
       sponsored: Sponsored
-      ad: [yourbrand.com, Wide Waterproof Trail Shoes | Broken In on Day One, Regular and wide sizes. Free returns.]
+      ad: [trailrun.com, Wide Waterproof Trail Shoes | Broken In on Day One, Regular and wide sizes. Free returns.]
       shopping_label: Shop trail shoes
       # Each: [product, price, store]. The first is the brand's own.
-      shopping: [[Ridgeline, "$148", Your Brand], [Summit Low, "$129", Trailshop], [Peak Runner, "$139", Outfitters Co.]]
-      organic: ["yourbrand.com › trail-shoes", Ridgeline Waterproof Trail Shoe | Wide Sizes, "4.8 (312) · $148 · In stock"]
+      shopping: [[Ridgeline, "$148", TrailRun], [Summit Low, "$129", Trailshop], [Peak Runner, "$139", Outfitters Co.]]
+      organic: ["trailrun.com › trail-shoes", Ridgeline Waterproof Trail Shoe | Wide Sizes, "4.8 (312) · $148 · In stock"]
       ai_label: AI answers
       ai_prompt: What are the best waterproof trail shoes for wide feet?
       ai_answer: >-
-        For wide feet, a strong pick is the Ridgeline from Your Brand. It's made in a true wide, it's
+        For wide feet, a strong pick is the Ridgeline from TrailRun. It's made in a true wide, it's
         waterproof, and at 10.2 oz it's light for a waterproof shoe. Hikers in 312 reviews say it feels
         broken in on day one.
-      ai_source: yourbrand.com
+      ai_source: trailrun.com
       market_label: Marketplace
       market: [Ridgeline Waterproof Trail Shoe, "4.8 · 312 ratings", "$148", Best seller in Trail Running]
       # Live tallies under the screens: [label, starting number, how much it can climb at a time]
@@ -346,7 +346,7 @@ under:
     proofs:
     - ["43%", "of a company's total sales driven by the ad program"]
     art:
-      handle: yourbrand
+      handle: trailrun
       sponsored: Sponsored
       # The same ads as the campaign above, now running. The feed's first post is someone else's.
       feed:
@@ -368,7 +368,7 @@ under:
         ad: "Ad · 0:12"
         skip: Skip ad
         title: Ridgeline trail test, 50 miles
-        channel: Your Brand
+        channel: TrailRun
         cta: Shop now
       sales_label: Sales today
       # Each new order adds one of these, picked at random.
@@ -413,7 +413,7 @@ under:
     shoot_image: "images/photo-1711466093648-1adfe1664678-w400.webp"
     count_label: placements, one campaign
     stages: [[aware, Awareness], [consider, Consideration], [convert, Conversion]]
-    handle: yourbrand
+    handle: trailrun
     sponsored: Sponsored
     ads:
     - kind: reel
@@ -453,7 +453,7 @@ under:
       image: "images/photo-1594882645126-14020914d58d-w700.webp"
       focus: "62% 50%"
       head: Find your trail fit
-      foot: yourbrand.com
+      foot: trailrun.com
     - kind: video
       where: YouTube
       stage: aware
@@ -465,14 +465,14 @@ under:
     - kind: search
       where: Google Search
       stage: convert
-      url: yourbrand.com
+      url: trailrun.com
       head: Wide Waterproof Trail Shoes | Broken In on Day One
       sub: Regular and wide sizes. Free returns. Rated 4.8 by 312 hikers.
       links: [Fit guide, Wide sizes, New arrivals]
     - kind: shopping
       where: Google Shopping
       stage: convert
-      store: Your Brand
+      store: TrailRun
       products: [[Ridgeline, "$148"], [Ridgeline Mid, "$168"], [Ridgeline Kids, "$78"]]
     - kind: banner
       where: Display, 728 x 90
@@ -493,7 +493,7 @@ under:
       stage: convert
       image: "images/photo-1711466297363-54530c33189b-w600.webp"
       focus: "50% 35%"
-      brand: Your Brand
+      brand: TrailRun
       head: It's here.
       cta: Shop the launch
     - kind: site
@@ -501,7 +501,7 @@ under:
       stage: convert
       image: "images/photo-1787240663846-598e1033a919-w900.webp"
       focus: "50% 38%"
-      brand: Your Brand
+      brand: TrailRun
       nav: [Shoes, Socks, Guides]
       head: "New: Ridgeline"
       cta: Shop now
@@ -527,10 +527,10 @@ under:
       # What the status line names as each piece goes in, then where it ends.
       steps: [The theme, The product page, Copy from your data, The buying guide, The search listing, Tracking on every link]
       ready: Ready for launch day
-      url: yourbrand.com/products/ridgeline
+      url: trailrun.com/products/ridgeline
       utm: "?utm_source=google&utm_medium=cpc&utm_campaign=ridgeline-launch"
       utm_label: Every visit tagged with where it came from
-      logo: Your Brand
+      logo: TrailRun
       nav: [Shoes, Socks, Guides]
       crumb: Trail shoes
       product: Ridgeline Waterproof Trail Shoe
@@ -548,8 +548,8 @@ under:
       more_label: More from the collection
       more: [[Ridgeline Mid, "$168"], [Trail sock 3-pack, "$36"], [Ridgeline Kids, "$78"]]
       serp_label: How search and AI see it
-      serp_url: "yourbrand.com › trail-shoes › ridgeline"
-      serp_title: Ridgeline Waterproof Trail Shoe | Wide Sizes | Your Brand
+      serp_url: "trailrun.com › trail-shoes › ridgeline"
+      serp_title: Ridgeline Waterproof Trail Shoe | Wide Sizes | TrailRun
       serp_text: Waterproof, 10.2 oz and made in wide. Broken in on day one, say 312 hikers.
       serp_meta: "4.8 (312) · $148 · In stock"
       annotation: One team builds it and fills it with traffic.
@@ -571,13 +571,13 @@ under:
     - ["42%", "of email sales from abandonment flows"]
     art:
       label: One shopper, followed from the search to the order.
-      brand: Your Brand
-      handle: yourbrand
+      brand: TrailRun
+      handle: trailrun
       # The three screens across the top: [when, what she does]
       screens: [["Tue 8:14 pm", Searches], ["Tue 8:16 pm", Lands on the page], ["Tue 8:21 pm", Leaves]]
       query: waterproof trail shoes wide
       sponsored: Sponsored
-      ad: [yourbrand.com, Wide Waterproof Trail Shoes | Broken In on Day One]
+      ad: [trailrun.com, Wide Waterproof Trail Shoes | Broken In on Day One]
       other: [rivalbrand.com, Trail Running Shoes | Free Shipping]
       page: Wide or regular? We'll help you pick.
       product: [Ridgeline, "$148"]
@@ -589,7 +589,7 @@ under:
       # alongside it, and she leaves the flow the moment she buys (`won_after` counts emails from 1),
       # so the emails after that one are skipped.
       trigger: ["Tue 8:21 pm", Cart left, Ridgeline · size 11 W]
-      email_brand: Your Brand
+      email_brand: TrailRun
       emails:
       - when: 1 hour later
         subject: You left these behind
@@ -611,7 +611,7 @@ under:
       won: ["Wed 9:07 am", Order placed, "$148"]
       won_after: 2
       skipped: Skipped, she already bought
-      handle: yourbrand
+      handle: trailrun
       annotation: Without the follow-up, this sale is gone.
 
   # Reworked 11/22/2026: a mock of what the client actually gets, a live dashboard and the monthly
@@ -633,7 +633,7 @@ under:
     - ["11x", "ROAS across Amazon, Walmart and other marketplaces for a full year"]
     art:
       heading: Monthly report
-      brand: Your Brand · October
+      brand: TrailRun · October
       live: Live dashboard
       # Each: [label, value, before it, after it, decimals, change]
       kpis:

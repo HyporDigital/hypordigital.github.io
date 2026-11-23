@@ -1546,3 +1546,9 @@ ul,ol{list-style:none}
 .scene .jr-prod .shoe.shoe-pic{width:52px;flex:none}
 .scene .jr-mail .shoe.shoe-pic{width:72%;margin:0 auto}
 .scene .sn-comp .shoe.shoe-pic{width:34px;aspect-ratio:1/1}
+
+/* TrailRun, the made-up brand in the slides (11/23/2026): its badge beside the name in the mock stores' top bars. */
+.si-nav b,.bd-nav b,.jr-pnav b{display:inline-flex;align-items:center;gap:.35em}
+.si-nav .bmark{width:16px;height:11px}
+.bd-nav .bmark{width:24px;height:17px}
+.jr-pnav .bmark{width:17px;height:12px}

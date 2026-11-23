@@ -28,6 +28,11 @@ def e(text) -> str:
 MARK = ('<svg class="mark" viewBox="0 0 40 28" aria-hidden="true"><path d="M0 11H40" class="mark-water"/>'
         '<path d="M2 6C12 6 12 22 20 22S28 6 38 6" class="mark-flow"/></svg>')
 
+# The made-up brand in the slides' widgets (TrailRun, 11/23/2026): its badge stands in for a logo in ad avatars,
+# search-result icons, email headers and the mock store's top bar. Same 40x28 box as MARK, so the widget sizes fit.
+BRAND_MARK = ('<svg class="mark bmark" viewBox="0 0 40 28" aria-hidden="true">'
+              '<circle cx="20" cy="14" r="13.5" style="fill:#24533f"/><path d="M9.2 20.2 16.4 9.2l4.1 6 2.6-3.4 7.7 8.4z" style="fill:#efe8da"/><path d="M14.6 20.2l4.6-2.6-2.4-1.9 3.6-2.3" style="fill:none;stroke:#24533f;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round"/></svg>')
+
 
 def cap(a, tag="figcaption") -> str:
     """The small line under a picture, only when the YAML gives it one."""
@@ -227,7 +232,7 @@ def ad(a, i=0) -> str:
     """One placement of the campaign, drawn in HTML so the words stay editable."""
     kind = a["kind"]
     img = f'<img src="{e(a["image"])}" alt="" loading="lazy" style="object-position:{e(a.get("focus", "50% 50%"))}">' if a.get("image") else ""
-    who = f'<p class="ad-who">{MARK}<b>{e(a["handle"])}</b><span>{e(a["tag"])}</span></p>' if a.get("handle") else ""
+    who = f'<p class="ad-who">{BRAND_MARK}<b>{e(a["handle"])}</b><span>{e(a["tag"])}</span></p>' if a.get("handle") else ""
     head = f'<p class="ad-h">{e(a["head"])}</p>'
     sub = f'<p class="ad-s">{e(a["sub"])}</p>' if a.get("sub") else ""
     cta = f'<p class="ad-cta">{e(a["cta"])}</p>' if a.get("cta") else ""
@@ -481,7 +486,7 @@ def placement(a, f) -> str:
     k = a["kind"]
     img = (f'<img src="{e(a["image"])}" alt="" loading="lazy" style="object-position:{e(a.get("focus", "50% 50%"))}">'
            if a.get("image") else "")
-    who = f'<p class="ad-who">{MARK}<b>{e(f["handle"])}</b><span>{e(f["sponsored"])}</span></p>'
+    who = f'<p class="ad-who">{BRAND_MARK}<b>{e(f["handle"])}</b><span>{e(f["sponsored"])}</span></p>'
     head = f'<p class="ad-h">{e(a["head"])}</p>' if a.get("head") else ""
     sub = f'<p class="ad-s">{e(a["sub"])}</p>' if a.get("sub") else ""
     cta = f'<p class="ad-cta">{e(a["cta"])}</p>' if a.get("cta") else ""
@@ -504,21 +509,21 @@ def placement(a, f) -> str:
                 f'<i class="ad-play"></i><span class="ad-time">{e(a["time"])}</span><i class="ad-bar"></i></div>')
     if k == "search":
         links = " · ".join(e(x) for x in a.get("links", []))
-        return (f'<div class="scr pl-search"><p class="s-sp">{e(f["sponsored"])}</p><p class="s-url"><i>{MARK}</i>{e(a["url"])}</p>'
+        return (f'<div class="scr pl-search"><p class="s-sp">{e(f["sponsored"])}</p><p class="s-url"><i>{BRAND_MARK}</i>{e(a["url"])}</p>'
                 f'<p class="s-h">{e(a["head"])}</p><p class="s-d">{e(a["sub"])}</p><p class="s-links">{links}</p></div>')
     if k == "shopping":
         cards = "".join(f'<li>{shoe(n)}<b>{e(n)}</b><em>{e(p)}</em><span>{e(a["store"])}</span></li>' for n, p in a["products"])
         return f'<div class="scr pl-shop"><p class="s-sp">{e(f["sponsored"])}</p><ul>{cards}</ul></div>'
     if k == "banner":
-        return f'<div class="ad ad-banner">{img}<p class="bn-mark">{MARK}</p>{head}{cta}</div>'
+        return f'<div class="ad ad-banner">{img}<p class="bn-mark">{BRAND_MARK}</p>{head}{cta}</div>'
     if k == "square":
         return f'<div class="ad ad-square">{img}<div class="ad-body">{head}{cta}</div></div>'
     if k == "email":
-        return (f'<div class="scr pl-email"><p class="em-brand">{MARK}{e(a["brand"])}</p>{img}'
+        return (f'<div class="scr pl-email"><p class="em-brand">{BRAND_MARK}{e(a["brand"])}</p>{img}'
                 f'<p class="em-h">{e(a["head"])}</p><p class="em-cta">{e(a["cta"])}</p></div>')
     if k == "site":
         nav = "".join(f"<span>{e(x)}</span>" for x in a["nav"])
-        return (f'<div class="pl-site">{img}<p class="si-nav"><b>{e(a["brand"])}</b>{nav}{BAG}</p>'
+        return (f'<div class="pl-site">{img}<p class="si-nav"><b>{BRAND_MARK}{e(a["brand"])}</b>{nav}{BAG}</p>'
                 f'<div class="si-hero"><p class="si-h">{e(a["head"])}</p><p class="si-cta">{e(a["cta"])}</p></div></div>')
     return ""
 
@@ -577,7 +582,7 @@ def build(f):
 <div class="bd-browser"><div class="bd-chrome"><i></i><i></i><i></i>
 <p class="bd-url"><span data-type data-at="{t_url}" data-cps="42">{e(a["url"])}</span><em data-type data-at="{t_utm:.2f}" data-cps="70">{e(a["utm"])}</em></p></div>
 <div class="bd-page">
-<p class="bd-nav at drop" style="{tt(t_nav)}"><b>{e(a["logo"])}</b>{nav}{BAG}</p>
+<p class="bd-nav at drop" style="{tt(t_nav)}"><b>{BRAND_MARK}{e(a["logo"])}</b>{nav}{BAG}</p>
 <div class="bd-main"><div class="bd-img at pop" style="{tt(t_img)}">{shoe(a["product"])}</div>
 <div class="bd-info"><p class="bd-crumb at" style="{tt(t_title - 0.1)}">{e(a["crumb"])}</p>
 <p class="bd-title"><span data-type data-at="{t_title}" data-cps="38">{e(a["product"])}</span></p>
@@ -590,7 +595,7 @@ def build(f):
 </div></div>
 <div class="bd-data at pop" style="{tt(t_data)}"><p>{e(a["data_label"])}</p><ul>{chips}</ul></div>
 <div class="bd-serp at pop" style="{tt(t_serp)}"><p class="bd-tag">{e(a["serp_label"])}</p>
-<div class="scr"><p class="s-url"><i>{MARK}</i>{e(a["serp_url"])}</p><p class="s-h">{e(a["serp_title"])}</p>
+<div class="scr"><p class="s-url"><i>{BRAND_MARK}</i>{e(a["serp_url"])}</p><p class="s-h">{e(a["serp_title"])}</p>
 <p class="s-d">{e(a["serp_text"])}</p><p class="s-meta"><span class="bd-stars">★★★★★</span>{e(a["serp_meta"])}</p></div></div>
 <p class="bd-utm at fade" style="{tt(t_utm + 0.2)}">{e(a["utm_label"])}</p>
 </div>
@@ -628,7 +633,7 @@ def journey(f):
         skipped = j >= won_after
         mails += (f'<li class="{"jr-skip" if skipped else ""}" style="{tt(t_mail[j])};--w:{t_won:.2f}">'
                   f'<span class="jr-when">{e(m["when"])}</span><div class="scr jr-mail">'
-                  f'<p class="em-brand">{MARK}{e(a["email_brand"])}</p><p class="em-h">{e(m["subject"])}</p>{body}'
+                  f'<p class="em-brand">{BRAND_MARK}{e(a["email_brand"])}</p><p class="em-h">{e(m["subject"])}</p>{body}'
                   f'<p class="em-cta">{e(m["cta"])}</p></div>'
                   f'{f"""<p class="jr-skipped">{e(a["skipped"])}</p>""" if skipped else ""}</li>')
     ad_name, ad_line, ad_when = a["ads"]
@@ -649,7 +654,7 @@ def journey(f):
 <div class="jr-res at" style="{tt(t_res + 0.15)}"><span>{e(a["other"][0])}</span><b>{e(a["other"][1])}</b></div></div></div>
 <i class="jr-arrow at grow" style="{tt(t_a1)}"></i>
 <div class="jr-scr" style="{tt(t_s2)}"><p class="jr-when">{e(w2)}<b>{e(s2)}</b></p><div class="scr jr-page">
-<p class="jr-pnav"><b>{e(a["brand"])}</b>{BAG}<i class="jr-badge at pop" style="{tt(t_btn + 0.2)}">1</i></p>
+<p class="jr-pnav"><b>{BRAND_MARK}{e(a["brand"])}</b>{BAG}<i class="jr-badge at pop" style="{tt(t_btn + 0.2)}">1</i></p>
 <p class="jr-ph at" style="{tt(t_s2 + 0.15)}">{e(a["page"])}</p>
 <p class="jr-prod at" style="{tt(t_s2 + 0.3)}">{shoe(a["product"][0])}<b>{e(a["product"][0])}</b><em>{e(a["product"][1])}</em></p>
 <p class="jr-btn at pop" style="{tt(t_s2 + 0.45)};--c:{t_btn:.2f}">{e(a["cta"])}</p></div></div>
@@ -686,14 +691,14 @@ def found(f):
 <div class="fd-grid">
 <div class="fd-col"><p class="fd-label at" style="{tt(0.5)}">{e(a["search_label"])}</p>
 <div class="scr fd-serp at" style="{tt(0.6)}"><p class="jr-box">{GLASS}<span data-type data-at="0.9" data-cps="24">{e(a["query"])}</span></p>
-<div class="fd-ad at" style="{tt(t_ad)}"><p class="s-sp">{e(a["sponsored"])}</p><p class="s-url"><i>{MARK}</i>{e(url)}</p><p class="s-h">{e(head)}</p><p class="s-d">{e(desc)}</p></div>
+<div class="fd-ad at" style="{tt(t_ad)}"><p class="s-sp">{e(a["sponsored"])}</p><p class="s-url"><i>{BRAND_MARK}</i>{e(url)}</p><p class="s-h">{e(head)}</p><p class="s-d">{e(desc)}</p></div>
 <p class="fd-shoplabel at" style="{tt(t_shop - 0.1)}">{e(a["shopping_label"])} · {e(a["sponsored"])}</p><ul class="fd-shop">{shop}</ul>
-<div class="fd-org at" style="{tt(t_org)}"><p class="s-url"><i>{MARK}</i>{e(o_url)}</p><p class="s-h">{e(o_head)}</p>
+<div class="fd-org at" style="{tt(t_org)}"><p class="s-url"><i>{BRAND_MARK}</i>{e(o_url)}</p><p class="s-h">{e(o_head)}</p>
 <p class="s-meta"><span class="bd-stars">★★★★★</span>{e(o_meta)}</p></div></div></div>
 <div class="fd-col"><p class="fd-label at" style="{tt(t_ai - 0.1)}">{e(a["ai_label"])}</p>
 <div class="fd-ai at" style="{tt(t_ai)}"><p class="fd-q"><span data-type data-at="{t_prompt:.2f}" data-cps="60">{e(a["ai_prompt"])}</span></p>
 <p class="fd-a"><span data-type data-at="{t_ans:.2f}" data-cps="95">{e(a["ai_answer"])}</span></p>
-<p class="fd-src at fade" style="{tt(t_src)}"><i>{MARK}</i>{e(a["ai_source"])}</p></div>
+<p class="fd-src at fade" style="{tt(t_src)}"><i>{BRAND_MARK}</i>{e(a["ai_source"])}</p></div>
 <p class="fd-label at" style="{tt(t_mk - 0.1)}">{e(a["market_label"])}</p>
 <div class="scr fd-market at" style="{tt(t_mk)}">{shoe(m_name)}<div><p class="s-sp">{e(a["sponsored"])}</p><b>{e(m_name)}</b>
 <p class="s-meta"><span class="bd-stars">★★★★★</span>{e(m_rate)}</p><p class="fd-price">{e(m_price)}<em>{e(m_badge)}</em></p></div></div></div>
@@ -706,7 +711,7 @@ def seen(f):
     """The same ads, now running in the feeds, while the orders they bring come in."""
     a = f["art"]
     fd, rl, pr = a["feed"], a["reel"], a["preroll"]
-    who = f'<p class="ad-who">{MARK}<b>{e(a["handle"])}</b><span>{e(a["sponsored"])}</span></p>'
+    who = f'<p class="ad-who">{BRAND_MARK}<b>{e(a["handle"])}</b><span>{e(a["sponsored"])}</span></p>'
     phone_feed = f"""<div class="sn-phone sn-feed"><div class="sn-scroll">
 <div class="sn-post"><p class="sn-handle"><i></i>{e(fd["post_handle"])}</p><img src="{e(fd["post_image"])}" alt="" loading="lazy"></div>
 <div class="sn-post sn-adpost">{who}<img src="{e(fd["image"])}" alt="" loading="lazy">
@@ -876,7 +881,7 @@ def versions(f):
         tag = f'<span class="vs-badge">{e(badge)}</span>' if badge else ""
         cards += (f'<figure class="vs-card" style="{tt(t)};--k:{j}"><div class="ad ad-feed">'
                   f'<img src="{e(img)}" alt="" loading="lazy" style="object-position:{e(focus)}">'
-                  f'<p class="ad-who">{MARK}<b>{e(a["handle"])}</b><span>{e(a["sponsored"])}</span></p>{tag}'
+                  f'<p class="ad-who">{BRAND_MARK}<b>{e(a["handle"])}</b><span>{e(a["sponsored"])}</span></p>{tag}'
                   f'<div class="ad-body"><p class="ad-h">{e(head)}</p><p class="ad-cta">{e(a["cta"])}</p></div></div>'
                   f'<figcaption><b>{e(ver)}</b>{e(month)}</figcaption></figure>')
         rows += f'<li class="at" style="{tt(t + 0.35)}"><b>{e(ver)}</b><span>{e(change)}</span><em>{e(metric)}</em></li>'
