@@ -194,6 +194,9 @@
     }
 
     function stepOf(i) { return scenes[i].getAttribute('data-step'); }
+    // Where a scene sits in the row of steps. The closing scene has no step: it comes after all of
+    // them, so the whole row shows done.
+    function stepIndex(i) { var k = order.indexOf(stepOf(i)); return k < 0 ? order.length : k; }
     // After the last scene the stage goes back to data-loop-to's step (Strategize), the way the loop
     // does, instead of the very start.
     var loopTo = player.getAttribute('data-loop-to');
@@ -209,7 +212,7 @@
     }
 
     function paint(p) {
-      var k = order.indexOf(stepOf(cur)), g = inStep(cur);
+      var k = stepIndex(cur), g = inStep(cur);
       steps.forEach(function (li, j) {
         var fill = j < k ? 1 : j > k ? 0 : (g.at + p) / g.of;
         li.style.setProperty('--fill', fill.toFixed(4));
@@ -220,7 +223,7 @@
       settle(scenes[cur]);
       cur = (i + scenes.length) % scenes.length;
       elapsed = 0;
-      var k = stepOf(cur), ki = order.indexOf(k);
+      var k = stepOf(cur), ki = stepIndex(cur);
       scenes.forEach(function (s, j) {
         var on = j === cur;
         s.classList.remove('on');

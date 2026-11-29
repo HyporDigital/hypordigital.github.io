@@ -1352,6 +1352,23 @@ ul,ol{list-style:none}
   .foot-talk{padding-top:90px}
 }
 
+/* 12: the closing offer (11/29/2026). After the whole loop, the free brand analysis again: the first
+   scene's areas wait ungraded while the visitor's site types in, and the question marks pulse in a
+   slow wave down the list. Its buttons sit under the words (on phones, after the words). */
+.of-acts{margin-top:26px;gap:24px}
+.art-offer .panel-t{font-size:26px}
+.of-status{display:flex;align-items:center;gap:8px;margin-top:9px;font:600 13px/1.2 var(--sans);color:var(--ember)}
+.of-status i{width:8px;height:8px;border-radius:50%;background:var(--ember);animation:blink 1s steps(1) infinite}
+.art-offer .overall b{color:var(--ember)}
+.of-grades li span{color:var(--soft)}
+.of-grades b{color:var(--dim)}
+.art-offer .flag{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-d)}
+@keyframes ofwait{0%,60%,100%{color:var(--dim)}30%{color:var(--bone)}}
+.player.on .scene.on .of-grades li{animation:rise .4s cubic-bezier(.2,.7,.2,1) calc(var(--t) * 1s) both}
+.player.on .scene.on .of-grades b{animation:ofwait 2.6s ease-in-out calc(2.2s + var(--i) * .12s) infinite}
+.player.on .scene.on .art-offer .flag{animation-delay:2.2s}
+@media (max-width:900px){.player.on .scene .play-copy>.of-acts{order:5}}
+
 /* ---- ideas for the Iterate slide (11/22/2026, see iterate-ideas.yaml) ---- */
 /* 1: the ratchet. Tests resolve kept or cut; each kept one lifts the staircase. */
 .rt-tests li{display:grid;grid-template-columns:minmax(0,1fr) auto 104px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line-d);font-size:13.5px}

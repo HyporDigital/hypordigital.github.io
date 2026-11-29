@@ -391,18 +391,19 @@ def scan(f):
 def voice(f):
     """A questionnaire fills in while the other sources light up, then it all becomes the brand guide."""
     a = f["art"]
-    qs, t = "", 0.6
+    # Paced to finish by about 8 seconds, so it rests before the stage moves on (10s slides, 11/29/2026).
+    qs, t, cps, gap = "", 0.6, 72, 0.2
     for q, ans in a["questions"]:
         qs += (f'<li style="{tt(t)}"><span>{e(q)}</span>'
-               f'<p class="vo-field"><span data-type data-at="{t + 0.15:.2f}" data-cps="48">{e(ans)}</span></p></li>')
-        t += 0.15 + len(ans) / 48 + 0.25
+               f'<p class="vo-field"><span data-type data-at="{t + 0.1:.2f}" data-cps="{cps}">{e(ans)}</span></p></li>')
+        t += 0.1 + len(ans) / cps + 0.2
     q_end = t
     n = len(a["sources"])
     chips = "".join(f'<li style="{tt(0.8 + j * (q_end - 1.2) / max(1, n - 1))}">{e(s)}</li>' for j, s in enumerate(a["sources"]))
     g0 = q_end + 1.4
-    lines = "".join(f'<li class="at" style="{tt(g0 + k * 0.28)}"><span class="vo-k">{e(k_)}</span><p>{e(line)}</p>'
+    lines = "".join(f'<li class="at" style="{tt(g0 + k * gap)}"><span class="vo-k">{e(k_)}</span><p>{e(line)}</p>'
                     f'<em>{e(src)}</em></li>' for k, (k_, line, src) in enumerate(a["guide"]))
-    done = g0 + len(a["guide"]) * 0.28 + 0.3
+    done = g0 + len(a["guide"]) * gap + 0.3
     return side(f), f"""<figure class="art art-voice" style="--q:{q_end:.2f};--done:{done:.2f}">
 <div class="vo-sources"><p>{e(a["sources_label"])}</p><ul>{chips}</ul></div>
 <div class="vo-cell">
@@ -555,20 +556,21 @@ def build(f):
     """A Shopify product page assembles itself: the theme, the page, copy written from the product's
     data, the guide, how search sees it, and the tracking on the link."""
     a = f["art"]
+    # Paced to finish by about 8 seconds, so it rests before the stage moves on (10s slides, 11/29/2026).
     t_url, t_nav, t_img, t_title = 0.3, 0.8, 1.2, 1.6
-    t_meta, t_data = t_title + len(a["product"]) / 38 + 0.1, 2.7
-    chips = "".join(f'<li class="at pop" style="{tt(t_data + 0.15 + j * 0.15)}">{e(s)}</li>' for j, s in enumerate(a["specs"]))
-    bullets, t = "", t_data + 0.2 + len(a["specs"]) * 0.15 + 0.2
+    t_meta, t_data = t_title + len(a["product"]) / 38 + 0.1, 2.4
+    chips = "".join(f'<li class="at pop" style="{tt(t_data + 0.15 + j * 0.1)}">{e(s)}</li>' for j, s in enumerate(a["specs"]))
+    bullets, t, cps = "", t_data + 0.2 + len(a["specs"]) * 0.1 + 0.2, 90
     for b in a["bullets"]:
-        bullets += f'<li><span data-type data-at="{t:.2f}" data-cps="62">{e(b)}</span></li>'
-        t += len(b) / 62 + 0.12
+        bullets += f'<li><span data-type data-at="{t:.2f}" data-cps="{cps}">{e(b)}</span></li>'
+        t += len(b) / cps + 0.08
     t_sizes, t_cta = t + 0.05, t + 0.25
-    t_guide = t_cta + 0.35
-    more = "".join(f'<li class="at" style="{tt(t_guide + 0.4 + j * 0.15)}">{shoe(n)}<b>{e(n)}</b><em>{e(p)}</em></li>'
+    t_guide = t_cta + 0.3
+    more = "".join(f'<li class="at" style="{tt(t_guide + 0.35 + j * 0.12)}">{shoe(n)}<b>{e(n)}</b><em>{e(p)}</em></li>'
                    for j, (n, p) in enumerate(a["more"]))
-    t_serp = t_guide + 0.4 + len(a["more"]) * 0.15 + 0.4
-    t_utm = t_serp + 0.9
-    t_ready = t_utm + len(a["utm"]) / 70 + 0.2
+    t_serp = t_guide + 0.35 + len(a["more"]) * 0.12 + 0.3
+    t_utm, utm_cps = t_serp + 0.6, 100
+    t_ready = t_utm + len(a["utm"]) / utm_cps + 0.2
     marks = [0.2, t_img, t_data, t_guide, t_serp, t_utm, t_ready]
     labels = list(a["steps"]) + [a["ready"]]
     steps = "".join(f'<span style="{tt(marks[j])};--n:{marks[j + 1] if j + 1 < len(marks) else 99:.2f}">{e(x)}</span>'
@@ -580,7 +582,7 @@ def build(f):
 <p class="bd-progress live-only"><i></i></p>
 <div class="bd-wrap">
 <div class="bd-browser"><div class="bd-chrome"><i></i><i></i><i></i>
-<p class="bd-url"><span data-type data-at="{t_url}" data-cps="42">{e(a["url"])}</span><em data-type data-at="{t_utm:.2f}" data-cps="70">{e(a["utm"])}</em></p></div>
+<p class="bd-url"><span data-type data-at="{t_url}" data-cps="42">{e(a["url"])}</span><em data-type data-at="{t_utm:.2f}" data-cps="{utm_cps}">{e(a["utm"])}</em></p></div>
 <div class="bd-page">
 <p class="bd-nav at drop" style="{tt(t_nav)}"><b>{BRAND_MARK}{e(a["logo"])}</b>{nav}{BAG}</p>
 <div class="bd-main"><div class="bd-img at pop" style="{tt(t_img)}">{shoe(a["product"])}</div>
@@ -591,7 +593,7 @@ def build(f):
 <p class="bd-sizes at" style="{tt(t_sizes)}">{sizes}</p>
 <p class="bd-cta at pop" style="{tt(t_cta)}">{e(a["cta"])}</p></div></div>
 <p class="bd-guide at" style="{tt(t_guide)}"><b>{e(a["guide"][0])}</b><span>{e(a["guide"][1])}</span></p>
-<div class="bd-more"><p class="at" style="{tt(t_guide + 0.3)}">{e(a["more_label"])}</p><ul>{more}</ul></div>
+<div class="bd-more"><p class="at" style="{tt(t_guide + 0.25)}">{e(a["more_label"])}</p><ul>{more}</ul></div>
 </div></div>
 <div class="bd-data at pop" style="{tt(t_data)}"><p>{e(a["data_label"])}</p><ul>{chips}</ul></div>
 <div class="bd-serp at pop" style="{tt(t_serp)}"><p class="bd-tag">{e(a["serp_label"])}</p>
@@ -607,20 +609,22 @@ def journey(f):
     follow-up that brings her back to the order."""
     a = f["art"]
     (w1, s1), (w2, s2), (w3, s3) = a["screens"]
-    q_end = 0.7 + len(a["query"]) / 22
+    # Paced to finish by about 8 seconds, so it rests before the stage moves on (10s slides, 11/29/2026).
+    q_cps = 30
+    q_end = 0.7 + len(a["query"]) / q_cps
     t_res = q_end + 0.15
-    t_click = t_res + 0.55
+    t_click = t_res + 0.5
     t_a1, t_s2 = t_click + 0.3, t_click + 0.5
     t_btn = t_s2 + 0.6
-    t_a2, t_s3 = t_btn + 0.7, t_btn + 0.9
-    t_flow = t_s3 + 0.8
+    t_a2, t_s3 = t_btn + 0.6, t_btn + 0.8
+    t_flow = t_s3 + 0.6
     # The follow-up: the trigger, then the email series one after another, the ads alongside, and the
     # order the moment she buys; the emails after that one are skipped.
     tw, tw_label, tw_line = a["trigger"]
     t_trig = t_flow + 0.2
     mails, won_after = "", a.get("won_after", len(a["emails"]))
-    t_mail = [t_trig + 0.6 + j * 0.85 for j in range(len(a["emails"]))]
-    t_won = t_mail[won_after - 1] + 0.9
+    t_mail = [t_trig + 0.5 + j * 0.75 for j in range(len(a["emails"]))]
+    t_won = t_mail[won_after - 1] + 0.75
     for j, m in enumerate(a["emails"]):
         show = m.get("show")
         if show == "cart":
@@ -649,7 +653,7 @@ def journey(f):
 <p class="frames-h">{e(a["label"])}</p>
 <div class="jr-top">
 <div class="jr-scr" style="{tt(0.4)}"><p class="jr-when">{e(w1)}<b>{e(s1)}</b></p><div class="scr jr-search">
-<p class="jr-box">{GLASS}<span data-type data-at="0.7" data-cps="22">{e(a["query"])}</span></p>
+<p class="jr-box">{GLASS}<span data-type data-at="0.7" data-cps="{q_cps}">{e(a["query"])}</span></p>
 <div class="jr-res jr-ad at" style="{tt(t_res)};--c:{t_click:.2f}"><em>{e(a["sponsored"])}</em><span>{e(a["ad"][0])}</span><b>{e(a["ad"][1])}</b><i class="jr-tap live-only"></i></div>
 <div class="jr-res at" style="{tt(t_res + 0.15)}"><span>{e(a["other"][0])}</span><b>{e(a["other"][1])}</b></div></div></div>
 <i class="jr-arrow at grow" style="{tt(t_a1)}"></i>
@@ -973,6 +977,33 @@ def scene(d, k, f) -> tuple[str, bool]:
             f'<div class="scene-side">{words}</div>{art}</article>'), bool(f.get("ring")) or f["type"] == "compound"
 
 
+def closing(d) -> str:
+    """The stage's closing scene, after the last step (11/29/2026): the free brand analysis offered
+    again, for visitors who watched the whole loop. It has no step, so the row of steps shows all of
+    them done. Its picture is the analysis waiting for their brand: the first scene's areas, ungraded,
+    with their site typing in. "Watch it again" links to the first step, which brings scene 1 back."""
+    c = d["closing"]
+    a = c["art"]
+    scan = next((p for p in d["plays"] if p["type"] == "scan"), {}).get("art", {})
+    areas = [area for area, _, _ in scan.get("areas", [])]
+    first = d["steps"][0][0]
+    rows = "".join(f'<li style="{tt(0.9 + i * 0.08)};--i:{i}"><span>{e(area)}</span><b>?</b></li>' for i, area in enumerate(areas))
+    words = (f'<div class="play-copy"><h3>{e(c["title"])}</h3><p>{e(c["text"])}</p><p class="grow">{e(c["grow"])}</p>'
+             f'<div class="acts of-acts"><a class="btn" href="{e(c["button"][1])}">{e(c["button"][0])}</a>'
+             f'<a class="btn btn-quiet" href="#step-{e(first)}">{e(c["again"])}</a></div></div>')
+    art = f"""<figure class="art art-offer"><div class="panel">
+<header class="panel-head"><div><p class="panel-k">{e(scan.get("heading", ""))}</p>
+<p class="panel-t of-site"><span data-type data-at="0.5" data-cps="16">{e(a["site"])}</span></p>
+<p class="of-status"><i></i>{e(a["waiting"])}</p></div>
+<div class="overall"><span>{e(scan.get("overall_label", ""))}</span><b>?</b></div></header>
+<ul class="grades of-grades">{rows}</ul>
+{flag(a["annotation"])}</div></figure>"""
+    anchor = f' id="{e(c["id"])}"' if c.get("id") else ""
+    anchor += f' data-seconds="{e(c["seconds"])}"' if c.get("seconds") else ""
+    return (f'<article class="scene scene-offer"{anchor}><div class="scene-side">{words}</div>'
+            f'<div class="scene-art">{art}</div></article>')
+
+
 def under(d) -> str:
     p = d.get("player")
     loop = "".join(f'<li data-step="{e(k)}"><a href="#step-{e(k)}"><b>{e(n)}</b><span>{e(line)}</span></a>'
@@ -994,6 +1025,9 @@ def under(d) -> str:
                 body += html_
                 ringed = ringed or has_ring
                 total += 1
+    if d.get("closing"):
+        body += closing(d)
+        total += 1
     # The stage: without a `player` block in the YAML, the plays stay a plain list.
     attrs, bar = "", ""
     if p:

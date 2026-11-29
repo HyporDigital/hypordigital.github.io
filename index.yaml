@@ -162,6 +162,8 @@ under:
   # motion off, and without the script every play shows in a list. The words are the buttons' names
   # for screen readers.
   player:
+    # How long every play stays up (11/29/2026: 10 for all, down from 14-16 each). The pictures are
+    # timed in home.py to finish by about 8 seconds, so each one rests a moment before it moves on.
     seconds: 10
     label: The seven steps, one play at a time
     prev: Previous
@@ -195,12 +197,12 @@ under:
   # A play's optional `id:` is the anchor the "What we do" rows link to.
   plays:
   # 11/22/2026: every play below is a live scene. Its picture plays out when it comes up, timed in
-  # the build script, and `seconds:` sets how long it stays up. Scorecard, connect, plan, store, sale
+  # the build script. Each stays up for the stage's `seconds:` above; a play's own `seconds: <n>`
+  # overrides that for one play (none do since 11/29/2026). Scorecard, connect, plan, store, sale
   # and social are the earlier, still layouts; the build script still knows them.
   - type: scan
     id: brand-audit
     step: learn
-    seconds: 14
     title: Find where the growth is hiding
     text: >-
       Before we spend a dollar, we measure your brand against your market: how many people
@@ -258,7 +260,6 @@ under:
   # guide.
   - type: voice
     step: learn
-    seconds: 15
     title: Your brand, in your voice
     text: >-
       We start with what you tell us: your audience, what they love, and how you speak to your audience.
@@ -300,7 +301,6 @@ under:
   - type: found
     id: search-ads
     step: execute
-    seconds: 15
     title: Found wherever they search
     text: >-
       On launch day it all goes live. Your store shows up in Google's results and Shopping, your ads
@@ -336,7 +336,6 @@ under:
   - type: seen
     id: retargeting
     step: execute
-    seconds: 15
     title: Seen wherever they scroll, and selling
     text: >-
       The campaign runs in the feeds your buyers already watch, from Instagram and TikTok to YouTube and
@@ -399,7 +398,6 @@ under:
   - type: campaign
     id: social-content
     step: create
-    seconds: 16
     title: One campaign. Every ad it needs.
     text: >-
       We plan the campaign once and make everything it needs from the same shoot: feed, Story and
@@ -511,7 +509,6 @@ under:
   - type: build
     id: store-build
     step: create
-    seconds: 16
     title: A Shopify store built to sell
     text: >-
       Building the store is a major part of what we do. We design it on Shopify, then fill it with
@@ -559,7 +556,6 @@ under:
   - type: journey
     id: cart-recovery
     step: create
-    seconds: 16
     title: Turn the visit into a sale
     text: >-
       Most buyers don't buy on the first visit. We build the whole path: the search ad that matches
@@ -622,7 +618,6 @@ under:
   - type: report
     id: reporting
     step: report
-    seconds: 16
     title: A report you can actually use
     text: >-
       Every channel's numbers land in one database built for your brand, and you get two views of it:
@@ -678,7 +673,6 @@ under:
   # each line into one stream, and the stream shows what's coming in.
   - type: stream
     step: integrate
-    seconds: 14
     title: Every channel, connected into one stream
     text: >-
       We securely connect your store, ad accounts, social profiles, marketplaces, email and analytics.
@@ -714,7 +708,6 @@ under:
   # of proof. Items drop onto the calendar one at a time; the launch column lands last and lights up.
   - type: launch
     step: strategize
-    seconds: 14
     title: One launch plan for every channel
     text: >-
       A launch shouldn't be a scramble. We build every piece ahead of time: the tracking, the product
@@ -770,7 +763,6 @@ under:
   - type: ratchet
     id: next-round
     step: iterate
-    seconds: 14
     title: Every win becomes the new floor
     text: >-
       Every round we test a few changes against what's running now. What works stays and becomes the
@@ -798,6 +790,26 @@ under:
       without: [18, 41, 24, 44, 26]
       # What earned each month's step. Months after the first two land as their test is kept.
       wins: ["", Launch, Reviews in the cart email, Budget to Shopping, A fit guide on every page]
+
+  # The closing scene, after Iterate (11/29/2026): the free brand analysis offered again, for visitors
+  # who watched the whole loop. It belongs to no step, so the row of steps above shows all seven done.
+  # Its picture is the analysis waiting for their brand, with the same areas as the first scene (taken
+  # from the scan play above, so they never drift apart). `again` brings the stage back to the first
+  # scene. After it the stage loops back to the start like before. Delete the block to end on Iterate.
+  closing:
+    id: free-analysis
+    title: Your brand is next
+    text: >-
+      That's the whole loop, and every brand we take on starts it the same way: with a free brand
+      analysis. We grade your brand in the same areas you just watched, against your own market, and
+      bring what we find to the first call. So the first conversation is about your numbers, not a pitch.
+    grow: You'll see where your growth is hiding before you spend a dollar.
+    button: [Get your free brand analysis, "#talk"]
+    again: Watch it again
+    art:
+      site: yourbrand.com
+      waiting: Ready for your brand
+      annotation: Free, before the first call.
 
 results:
   id: results
