@@ -471,12 +471,27 @@ def launch(f):
             its = "".join(f'<span class="ln-it ln-{e(g)}" style="{tt(when[id(it)])}">{e(label)}</span>'
                           for it in a["items"] for (lr, cc, label, g) in [it] if lr == r and cc == c)
             body += f'<div class="ln-c{" ln-day" if c == lc else ""}">{its}</div>'
+    # Phones (12/10/2026): the same calendar as a list, one row per week, each item carrying its lane's name, so the
+    # words stay readable instead of shrinking with the grid. Hidden on wider screens; the grid is hidden on phones.
+    starts, n0 = {}, 0
+    for name, span in a["phases"]:
+        starts[n0] = name
+        n0 += span
+    rows_ = ""
+    for c, x in enumerate(cols):
+        if c in starts:
+            rows_ += f'<p class="ln-lph{" ln-ph-day" if c == lc else ""}">{e(starts[c])}</p>'
+        its = "".join(f'<span class="ln-it ln-{e(g)}" style="{tt(when[id(it)])}"><i>{e(lanes[lr])}</i>{e(label)}</span>'
+                      for it in a["items"] for (lr, cc, label, g) in [it] if cc == c)
+        rows_ += (f'<p class="ln-wk{" ln-day" if c == lc else ""}">{e(x)}</p>'
+                  f'<div class="ln-c ln-row{" ln-day" if c == lc else ""}">{its}</div>')
+    mlist = f'<div class="ln-list">{rows_}</div>'
     legend = "".join(f'<li><i class="ln-it ln-{e(k)}"></i>{e(name)}</li>' for k, name in a["goals"])
     total = len(a["items"])
     return side(f), f"""<figure class="art art-launch" style="--sw:{sw:.2f}"><div class="panel">
 <header class="panel-head"><div><p class="panel-k">{e(a["heading"])}</p><p class="panel-t">{e(a["brand"])}</p></div>
 <p class="ln-count"><b data-count="{total}" data-at="0.6" data-dur="{sw - 0.6:.2f}">{total}</b> {e(a["counting"])}</p></header>
-<div class="ln-wrap"><div class="ln-grid" style="--cols:{len(cols)}">{phases}{head}{body}</div></div>
+<div class="ln-wrap"><div class="ln-grid" style="--cols:{len(cols)}">{phases}{head}{body}</div></div>{mlist}
 <div class="ln-foot"><ul class="ln-legend">{legend}</ul><p class="ln-switch">{e(a["switch"])}</p></div>
 {flag(a["annotation"])}</div>
 {cap(a)}</figure>"""

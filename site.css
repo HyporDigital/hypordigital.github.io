@@ -1576,3 +1576,55 @@ ul,ol{list-style:none}
 .si-nav .bmark{width:16px;height:11px}
 .bd-nav .bmark{width:24px;height:17px}
 .jr-pnav .bmark{width:17px;height:12px}
+
+/* ---- 12/10/2026: three scenes drawn for phones ----
+   The brand guide, the launch plan and the report are made of words, so on phones (600px and under) they are laid
+   out at full size in one column instead of being scaled down like a screenshot. The other scenes still scale. */
+.ln-list{display:none}
+@media (max-width:600px){
+  .player.on .scene.scene-voice .scene-art,.player.on .scene.scene-launch .scene-art,.player.on .scene.scene-report .scene-art{width:auto;zoom:1;align-self:stretch}
+  .scene-voice .panel,.scene-launch .panel,.scene-report .panel{padding:18px 16px 16px}
+  /* the launch plan: one row per week */
+  .art-launch .ln-wrap{display:none}
+  .art-launch .panel-head{align-items:flex-start}
+  .ln-list{display:grid;grid-template-columns:54px minmax(0,1fr);margin-top:4px}
+  .ln-lph{grid-column:1/-1;font:600 11.5px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--soft);padding:16px 0 8px}
+  .ln-lph.ln-ph-day{color:var(--ember);text-align:left}
+  .ln-wk{font:600 13px/1.2 var(--sans);color:var(--soft);padding:10px 6px 8px 0;border-top:1px solid var(--line-d)}
+  .ln-wk.ln-day{color:var(--bone)}
+  .ln-c.ln-row{flex-direction:row;flex-wrap:wrap;align-content:flex-start;gap:5px;min-height:0;padding:6px 0 8px 8px;border-left:0}
+  .ln-c.ln-row.ln-day{padding-right:8px}
+  .ln-row .ln-it{font-size:12.5px;line-height:1.25;padding:5px 7px;hyphens:manual;overflow-wrap:normal}
+  .ln-row .ln-it i{font-style:normal;font-weight:600;opacity:.62;margin-right:6px}
+  .ln-legend{font-size:12.5px}
+  .ln-switch{font-size:13px}
+  /* the report: one column, larger words */
+  .rp-head{align-items:flex-start;flex-wrap:wrap}
+  .rp-kpis span{font-size:12.5px}
+  .rp-kpis b{font-size:25px}
+  .rp-kpis em{font-size:12px}
+  .rp-mid,.rp-low{gap:22px;margin-top:20px}
+  .rp-h{font-size:12px}
+  .rp-h b{font-size:15px}
+  .rp-plot{height:120px}
+  .rp-lt{font-size:11px}
+  .rp-vals,.rp-months{font-size:12px}
+  .rp-ch li{grid-template-columns:96px minmax(0,1fr) auto auto;font-size:13px;padding:6px 0}
+  .rp-ch li b{font-size:13px}
+  .rp-ch li em{font-size:11px;padding:4px 6px}
+  .rp-cols,.rp-kw li{grid-template-columns:minmax(0,1fr) 30px 40px 36px}
+  .rp-cols{font-size:11.5px}
+  .rp-kw li{font-size:13px;padding:8px 0}
+  .rp-kw li span:first-child{white-space:normal}
+  .rp-kw em{font-size:12px}
+  .rp-moves li{grid-template-columns:50px minmax(0,1fr);font-size:13.5px;padding:8px 0}
+  .rp-moves time{font-size:12px}
+  .rp-moves b{font-size:15px}
+  .rp-watch{font-size:13px;padding:8px 10px}
+  /* the brand guide */
+  .vo-sources li{font-size:13px}
+  .vo-k{font-size:13px}
+  .vo-lines p{font-size:17px}
+  .vo-lines em{font-size:12px}
+  .vo-qs li>span{font-size:13.5px}
+}
