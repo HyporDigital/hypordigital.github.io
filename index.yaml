@@ -12,15 +12,15 @@ meta:
   # Google shows about 60 characters of the title and 155 of the description; keep them under that.
   title: HyporDigital | Ecommerce Marketing Agency for Shopify Brands
   description: >-
-    Chicagoland ecommerce marketing agency. We build Shopify stores and grow them through Google,
-    Amazon, social and email. Start with a free brand analysis.
+    Chicagoland ecommerce marketing agency. We grow brands on every channel they sell on, from
+    Shopify stores to Google, Amazon, social and email.
 
 nav:
   brand: HyporDigital
   links:
   - [What we do, "#services"]
-  - [Channels, "#surface"]
-  - [How we grow brands, "#under"]
+  - [Channels, "#channels"]
+  - [How we grow brands, "#how-we-grow"]
   - [Results, "#results"]
   - [About, "#about"]
   cta: [Free brand analysis, "#talk"]
@@ -50,7 +50,7 @@ hero:
   - [Analytics and reporting, "#service-analytics"]
   actions:
   - [Get a free brand analysis, "#talk"]
-  - [See how we grow brands, "#under"]
+  - [See how we grow brands, "#how-we-grow"]
   note:
     term: hy·por·he·ic
     kind: adjective
@@ -110,7 +110,8 @@ services:
     link: [See the report you get, "#reporting"]
 
 surface:
-  id: surface
+  # The anchor was "surface" until 12/10/2026 (a leftover from the old water concept).
+  id: channels
   marker: Where we run it
   lead: >-
     Wherever your customers search, scroll and shop, your brand should be the one they find. We run
@@ -122,7 +123,7 @@ surface:
     items: [Meta, TikTok, Pinterest, Reddit]
   - label: Marketplaces and retail media
     items: [Amazon, Walmart]
-  - label: Your Webstore
+  - label: Your webstore
     items: [Shopify stores, Collection pages, Buying guides, Landing pages, SEO]
   - label: After the first visit
     # The full funnel after the first visit (11/20/2026 second pass).
@@ -132,12 +133,13 @@ surface:
     items: [Retargeting Ads, Browse Abandonment, Cart Abandonment, Welcome Series, Post Purchase]
   aside:
     figure: 15+
-    text: sales channels managed, with one partner accountable for all of them.
+    text: sales channels managed, by one team that owns the numbers for all of them.
   # The line that hands the page from the channels to the loop.
   handoff: Once you're in front of the right people, here's how we turn that into growth.
 
 under:
-  id: under
+  # The anchor was "under" until 12/10/2026 (a leftover from the old water concept).
+  id: how-we-grow
   marker: How we grow a brand
   title: How we turn those channels into sales
   intro: >-
@@ -203,7 +205,8 @@ under:
   - type: scan
     id: brand-audit
     step: learn
-    title: Find where the growth is hiding
+    # Was "Find where the growth is hiding" until 12/10/2026 (Charles approved the change).
+    title: Know where you stand before you spend a dollar
     text: >-
       Before we spend a dollar, we measure your brand against your market: how many people
       search for what you sell, who outranks you on Google and the marketplaces, what your reviews say,
@@ -262,7 +265,7 @@ under:
     step: learn
     title: Your brand, in your voice
     text: >-
-      We start with what you tell us: your audience, what they love, and how you speak to your audience.
+      We start with what you tell us: who buys from you, what they love, and how you speak to them.
        Then we add what the brand analysis found, from what your reviews say
       to how your rivals talk. All of it, held to your brand's own voice, becomes the guide we write
       every page, ad and email from.
@@ -803,7 +806,7 @@ under:
       That's the whole loop, and every brand we take on starts it the same way: with a free brand
       analysis. We grade your brand in the same areas you just watched, against your own market, and
       bring what we find to the first call. So the first conversation is about your numbers, not a pitch.
-    grow: You'll see where your growth is hiding before you spend a dollar.
+    grow: You'll know where you stand before you spend a dollar.
     button: [Get your free brand analysis, "#talk"]
     again: Watch it again
     art:
@@ -825,7 +828,8 @@ results:
   - ["2x+", "year-over-year sales for a flagship collection on a leading marketplace", "Premium billiards brand"]
   - ["11%", "of total company revenue from a channel opened in under a year", "Medical and veterinary supplier"]
   - ["+30%", "average monthly sales within three months", "Arcade-game brand"]
-  - ["2.2M", "pickleballs kept out of landfills", "Pickleball brand"]
+  # Taken out 12/10/2026 (Charles): "2.2M pickleballs kept out of landfills" is the brand's recycling figure, not a
+  # sales result, and it is not on the cleared list in work\strategy\value-messaging.
   note: Client names are kept confidential.
 
 
@@ -850,9 +854,9 @@ faq:
   items:
   - q: "What does HyporDigital do?"
     a: >-
-      HyporDigital is an ecommerce marketing agency. We build Shopify stores and run the marketing
-      around them: Google Ads, Amazon and Walmart advertising, social media content, email, and the
-      reporting that ties it together.
+      HyporDigital is an ecommerce marketing agency. We grow brands on every channel they sell on:
+      Shopify store builds, Google Ads, Amazon and Walmart advertising, social media content, email,
+      and the reporting that ties it together.
   - q: "Do you build Shopify websites?"
     a: >-
       Yes. Store builds are a core part of our work. A build includes the store design and theme,
@@ -892,7 +896,8 @@ faq:
 about:
   id: about
   # Optional: `image:` and `focus:` here put a faded photo behind this section (tried 11/22/2026, taken out).
-  lead: One partner, accountable for the whole picture.
+  # Was "One partner, accountable for the whole picture." until 12/10/2026.
+  lead: One team builds it, runs it and owns the numbers.
   copy:
   - >-
     HyporDigital is led by Charles Sadler, a former Chief Operating Officer and marketing director with
@@ -970,7 +975,8 @@ footer:
   photo: images/lava-ocean-entry-video-still.jpg
   # Footer video: licensed, Adobe Stock 215143413, resized with the ends crossfaded so it loops.
   # Delete the video line to go back to the photo alone.
-  video: video/lava-ocean-entry-loop.mp4
+  # 12/10/2026 (Charles): the footer shows the still; the clip plays in the hero only. To bring it back:
+  # video: video/lava-ocean-entry-loop.mp4
   photo_alt: Two streams of lava pouring off dark rock into the ocean, wrapped in blue-gray steam
   texture: "https://images.unsplash.com/photo-1569622332090-9ed0fcc3bf35?w=2000&q=75&auto=format&fit=crop"
   legal: HyporDigital LLC. Chicagoland, serving the US.

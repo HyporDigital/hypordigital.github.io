@@ -95,7 +95,7 @@ ul,ol{list-style:none}
 .chans{margin-top:clamp(50px,calc(7*var(--u)),100px)}
 .chan{display:grid;grid-template-columns:minmax(150px,calc(15*var(--u))) 1fr;gap:24px;border-top:1.5px solid var(--ink);padding:16px 0 24px}
 .chan-label{font:italic 400 19px/1.25 var(--serif);padding-top:10px}
-.chan-words{font:900 clamp(40px,calc(6.8*var(--u)),116px)/.9 var(--disp);text-transform:uppercase;min-width:0}
+.chan-words{font:900 clamp(40px,calc(5.55*var(--u)),96px)/.9 var(--disp);text-transform:uppercase;min-width:0}
 .chan-words .w{white-space:nowrap}
 .chan-words .w{transition:color .2s}
 .chan-words .w:hover{color:var(--ember)}
@@ -562,7 +562,7 @@ ul,ol{list-style:none}
 /* results */
 .results{background:var(--bone);color:var(--ink);padding:clamp(60px,calc(8*var(--u)),110px) var(--pad) clamp(70px,calc(9*var(--u)),130px)}
 .lead-fig{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:10px}
-.lead-fig b{font:900 calc(24*var(--u))/.78 var(--disp);letter-spacing:-.01em}
+.lead-fig b{font:900 max(88px,calc(17.4*var(--u)))/.78 var(--disp);letter-spacing:-.01em}
 .lead-fig p{font:400 clamp(24px,calc(2.6*var(--u)),40px)/1.12 var(--serif);letter-spacing:-.01em}
 .lead-fig span{display:block;font-size:14px;margin-top:14px}
 .lead-fig>div{padding-bottom:calc(1.2*var(--u))}
@@ -1350,6 +1350,9 @@ ul,ol{list-style:none}
 @media (max-width:900px){
   .foot-talk,.talk-form{grid-template-columns:minmax(0,1fr)}
   .foot-talk{padding-top:90px}
+  /* 12/10/2026: the email and the links stack here. The two-column rule above outranked the phone rule, so the links ran into the email. */
+  .foot-photo-talk .foot-top{grid-template-columns:minmax(0,1fr);gap:18px}
+  .foot nav{flex-wrap:wrap;gap:10px 22px}
 }
 
 /* 12: the closing offer (11/29/2026). After the whole loop, the free brand analysis again: the first
@@ -1529,7 +1532,11 @@ ul,ol{list-style:none}
 }
 /* Channels: on phones a long item ("Browse Abandonment") wraps at its space instead of pushing the page sideways. */
 @media (max-width:700px){.chan-words .w{white-space:normal}}
-@media (max-width:900px){.player.on .scene .scene-art.art-fluid{width:auto;zoom:1}}
+/* 12/10/2026: the last row's long names ("Browse Abandonment") stay whole on phones at a slightly smaller size. */
+@media (max-width:480px){.chan:last-child .chan-words{font-size:33px}.chan:last-child .chan-words .w{white-space:nowrap}}
+/* 12/10/2026: the About figures sit in two even columns on wide screens. */
+@media (min-width:901px){.facts{display:grid;grid-template-columns:repeat(2,max-content)}}
+@media (max-width:900px){.player.on .scene .scene-art.art-fluid{width:auto;zoom:1;align-self:stretch}}
 
 /* Section photos (11/22/2026): behind the industries strip and the About section, and as a tall accent beside
    the FAQ. Each is darkened or faded so the words over or beside it stay easy to read. */
