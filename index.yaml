@@ -208,7 +208,7 @@ under:
     # Was "Find where the growth is hiding" until 12/10/2026 (Charles approved the change).
     title: Know where you stand before you spend a dollar
     text: >-
-      Before we spend a dollar, we measure your brand against your market: how many people
+      First we measure your brand against your market: how many people
       search for what you sell, who outranks you on Google and the marketplaces, what your reviews say,
       and what your rivals are running. You get a grade in 11 areas, so you can see what's already
       working and what's holding you back.
@@ -872,7 +872,7 @@ faq:
       Yes. We rewrite product titles, descriptions and specs around the keywords buyers search, in
       your brand's voice, and structure the product data so search engines and AI shopping assistants
       can read it. We do the same for marketplace listings.
-  - q: "What is in the free brand audit?"
+  - q: "What is in the free brand analysis?"
     a: >-
       A graded report on 11 areas of how your brand shows up online: search demand, Google ranking,
       marketplace ranking, website SEO, page speed, site quality, reviews, ad reach, checkout and
