@@ -134,7 +134,8 @@ ul,ol{list-style:none}
 .chan:nth-child(even) .chan-words .w{--o:1.5px;--oc:var(--ink);--d:calc(var(--o) * .72);--n:calc(var(--o) * -1);--nd:calc(var(--o) * -.72);color:var(--bone);
   text-shadow:var(--o) 0 var(--oc),var(--n) 0 var(--oc),0 var(--o) var(--oc),0 var(--n) var(--oc),
   var(--d) var(--d) var(--oc),var(--nd) var(--d) var(--oc),var(--d) var(--nd) var(--oc),var(--nd) var(--nd) var(--oc)}
-.chan:nth-child(even) .chan-words .w:hover{color:var(--ember);--oc:var(--ember)}
+/* Rolling over an outlined name fills it with the accent and drops the outline, the same as the solid names. */
+.chan:nth-child(even) .chan-words .w:hover,.chan:nth-child(even) .chan-words .w.is-hover{color:var(--ember);text-shadow:none}
 .handoff{font:italic 400 clamp(24px,calc(2.6*var(--u)),38px)/1.2 var(--serif);padding:clamp(60px,calc(8*var(--u)),120px) 0 34px;border-top:1.5px solid var(--ink)}
 
 /* under: the technology */
@@ -1534,7 +1535,8 @@ ul,ol{list-style:none}
 .marquee:hover{animation-play-state:paused}
 .mq-track{display:flex;list-style:none;margin:0;padding:0}
 .mq-track li{display:flex;align-items:center;white-space:nowrap;font:800 clamp(38px,calc(6*var(--u)),86px)/1.08 var(--disp);text-transform:uppercase}
-.mq-track li:nth-child(even){color:transparent;-webkit-text-stroke:1.3px rgba(232,225,211,.8)}
+/* 12/10/2026 (Charles): every other name is grey, not outlined. */
+.mq-track li:nth-child(even){color:rgba(232,225,211,.46)}
 .mq-track li::after{content:"";flex:none;width:.2em;height:.2em;border-radius:50%;background:var(--ember);margin:0 .45em}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){
