@@ -370,10 +370,20 @@
       .catch(function () { err.hidden = false; btn.disabled = false; });
   });
 
+  // The channel names: a slash belongs between two names on the same line. One that a line ends on (the next
+  // name wrapped below it) is hidden but keeps its room, so nothing moves.
+  function seps() {
+    [].forEach.call(document.querySelectorAll('.chan-words .sep'), function (sp) {
+      var a = sp.previousElementSibling, b = sp.nextElementSibling;
+      sp.classList.toggle('end', !!(a && b && Math.abs(a.offsetTop - b.offsetTop) > 4));
+    });
+  }
+
   fit();
   shape();
   onScroll();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); shape(); onScroll(); });
-  window.addEventListener('resize', function () { fit(); shape(); onScroll(); });
+  seps();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); shape(); onScroll(); seps(); });
+  window.addEventListener('resize', function () { fit(); shape(); onScroll(); seps(); });
   window.addEventListener('scroll', onScroll, { passive: true });
 })();

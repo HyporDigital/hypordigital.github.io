@@ -125,9 +125,16 @@ ul,ol{list-style:none}
 .chan-words .w{white-space:nowrap}
 .chan-words .w{transition:color .2s}
 .chan-words .w:hover{color:var(--ember)}
-.chan-words .sep{font-weight:500;opacity:.28;margin:0 .02em}
-.chan:nth-child(even) .chan-words .w{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-.chan:nth-child(even) .chan-words .w:hover{color:var(--ember);-webkit-text-stroke-color:var(--ember)}
+.chan-words .sep{display:inline-block;font-weight:500;font-size:.8em;line-height:1;vertical-align:.14em;opacity:.28;margin:0 .02em}
+/* A slash only sits between two names on the same line; site.js marks the ones a line ends on. */
+.chan-words .sep.end{visibility:hidden}
+/* 12/10/2026: the outline is drawn as a ring of shadows around letters filled with the section's own color, not
+   as a text stroke. A stroke also traces the overlapping shapes inside each letter of this font (M, K, W), which
+   showed as stray lines at small sizes. --o is the outline's width and --oc its color. */
+.chan:nth-child(even) .chan-words .w{--o:1.5px;--oc:var(--ink);--d:calc(var(--o) * .72);--n:calc(var(--o) * -1);--nd:calc(var(--o) * -.72);color:var(--bone);
+  text-shadow:var(--o) 0 var(--oc),var(--n) 0 var(--oc),0 var(--o) var(--oc),0 var(--n) var(--oc),
+  var(--d) var(--d) var(--oc),var(--nd) var(--d) var(--oc),var(--d) var(--nd) var(--oc),var(--nd) var(--nd) var(--oc)}
+.chan:nth-child(even) .chan-words .w:hover{color:var(--ember);--oc:var(--ember)}
 .handoff{font:italic 400 clamp(24px,calc(2.6*var(--u)),38px)/1.2 var(--serif);padding:clamp(60px,calc(8*var(--u)),120px) 0 34px;border-top:1.5px solid var(--ink)}
 
 /* under: the technology */
@@ -1655,6 +1662,13 @@ ul,ol{list-style:none}
   .vo-qs li>span{font-size:13.5px}
 }
 
+/* 12/10/2026: the channel names on phones. A little more room between lines and a thinner outline. */
+@media (max-width:900px){
+  .chan-words{line-height:.98}
+  /* at this size the heaviest weight's inner gaps close up once outlined, so the outlined names step down a weight */
+  .chan:nth-child(even) .chan-words .w{--o:1.1px;font-weight:700;letter-spacing:.012em}
+}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://hypordigital.com/#business", "name": "HyporDigital", "url": "https://hypordigital.com/", "logo": "https://hypordigital.com/logo.png", "image": "https://hypordigital.com/og.png", "email": "service@hypordigital.com", "description": "Chicagoland ecommerce marketing agency. We grow brands on every channel they sell on, from Shopify stores to Google, Amazon, social and email.", "address": {"@type": "PostalAddress", "addressLocality": "Lake Bluff", "addressRegion": "IL", "addressCountry": "US"}, "areaServed": {"@type": "Country", "name": "United States"}, "founder": {"@type": "Person", "name": "Charles Sadler", "sameAs": ["https://www.linkedin.com/in/charles-sadler"]}, "sameAs": ["https://www.linkedin.com/in/charles-sadler"], "knowsAbout": ["Google Ads management", "Amazon and marketplace advertising", "Paid social advertising", "Shopify website builds", "Ecommerce email marketing", "Conversion rate optimization", "Ecommerce growth consulting", "Marketing analytics and automation"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "HyporDigital", "url": "https://hypordigital.com/", "publisher": {"@id": "https://hypordigital.com/#business"}}</script><script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -2307,11 +2321,21 @@ to how your rivals talk. All of it, held to your brand&#x27;s own voice, becomes
       .catch(function () { err.hidden = false; btn.disabled = false; });
   });
 
+  // The channel names: a slash belongs between two names on the same line. One that a line ends on (the next
+  // name wrapped below it) is hidden but keeps its room, so nothing moves.
+  function seps() {
+    [].forEach.call(document.querySelectorAll('.chan-words .sep'), function (sp) {
+      var a = sp.previousElementSibling, b = sp.nextElementSibling;
+      sp.classList.toggle('end', !!(a && b && Math.abs(a.offsetTop - b.offsetTop) > 4));
+    });
+  }
+
   fit();
   shape();
   onScroll();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); shape(); onScroll(); });
-  window.addEventListener('resize', function () { fit(); shape(); onScroll(); });
+  seps();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); shape(); onScroll(); seps(); });
+  window.addEventListener('resize', function () { fit(); shape(); onScroll(); seps(); });
   window.addEventListener('scroll', onScroll, { passive: true });
 })();
 </script>
